@@ -43,15 +43,14 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
 
 .liquid-glass-modal{background:var(--glass-sheen),var(--bg-card);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);box-shadow:var(--glass-shadow);border-radius:26px;overflow:hidden;}
 
-/* 背景漂浮的多根蒲公英 */
+/* 背景飄浮的多根蒲公英（沿用原本線條＋金點並多加幾根毛） */
 #seeds{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.seed{position:absolute;bottom:-110px;opacity:0;transform-origin:bottom center;animation:dandelionDrift linear infinite;will-change:transform,opacity}
-@keyframes dandelionDrift{
-  0%{bottom:-110px;opacity:0;transform:translate3d(0,0,0) rotate(var(--rot-start, -8deg)) scale(var(--sc, 1));}
-  12%{opacity:.78;}
-  50%{transform:translate3d(calc(var(--dx) * 0.55),-52vh,0) rotate(var(--rot-mid, 10deg)) scale(var(--sc, 1));opacity:.68;}
-  88%{opacity:.55;}
-  100%{bottom:112vh;opacity:0;transform:translate3d(var(--dx),-115vh,0) rotate(var(--rot-end, -6deg)) scale(var(--sc, 1));}
+.seed{position:absolute;bottom:-90px;opacity:0;transform-origin:bottom center;animation:floatUp linear infinite;will-change:transform,opacity}
+@keyframes floatUp{
+  0%{bottom:-90px;opacity:0;transform:translateX(0) rotate(0deg)}
+  12%{opacity:.72}
+  88%{opacity:.52}
+  100%{bottom:112vh;opacity:0;transform:translateX(var(--dx)) rotate(400deg)}
 }
 
 .scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:10;background:transparent;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s var(--ease-smooth),transform .45s var(--ease-spring),visibility .3s;will-change:transform,opacity;}
@@ -112,9 +111,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
 .hname{font-size:14px;color:var(--brown);font-weight:700;line-height:1.2}
 .hbio-sub{font-size:11px;color:var(--bl);max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ==========================================================================
-   📱 手機版左上角選單按鈕 & 彈出選單
-   ========================================================================== */
+/* 手機版左上角選單按鈕 & 彈出選單 */
 .mob-menu-btn{
   display:none;
   width:40px;height:40px;border-radius:50%;
@@ -155,9 +152,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
   color:#fff;box-shadow:0 6px 14px rgba(212,160,23,0.3);
 }
 
-/* ==========================================================================
-   💻 電腦版左側漂浮垂直膠囊選單（不擠壓右邊內容，高度更飽滿）
-   ========================================================================== */
+/* 電腦版左側漂浮垂直膠囊選單（不擠壓右邊內容，高度更飽滿） */
 .desktop-nav{
   position:fixed;
   left:20px;
@@ -216,8 +211,8 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
 }
 
 #s-main,#s-feed,#s-board{padding-bottom:24px;}
-.main-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 20px 10px;flex-shrink:0;animation:popInMessage .55s var(--ease-spring);}
-.main-hero-t{font-family:'Noto Serif TC',serif;font-size:24px;color:var(--brown);letter-spacing:6px;font-weight:700;margin-top:12px;}
+.main-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 20px 10px;flex-shrink:0;animation:popInMessage .55s var(--ease-spring);}
+.main-hero-t{font-family:'Noto Serif TC',serif;font-size:24px;color:var(--brown);letter-spacing:6px;font-weight:700;margin-top:10px;}
 .main-hero-s{font-size:12px;color:var(--bl);letter-spacing:4px;margin-top:4px;}
 
 .usr-list-wrap{flex:1;width:100%;overflow-y:auto;padding:10px 20px 24px;display:flex;flex-direction:column;gap:12px;max-width:640px;align-self:center;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;}
@@ -408,7 +403,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
 .snd-btn:hover{box-shadow:0 0 24px rgba(232,184,75,0.68);transform:scale(1.08) rotate(-8deg);}
 .snd-btn svg{width:19px;height:19px;fill:#fff;transform:translateX(1px);}
 
-/* 🔍 全畫面放大鏡設定模式 */
+/* 全畫面放大鏡設定模式 */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(20,14,8,.34);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -519,7 +514,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
   <div class="orb orb-3"></div>
 </div>
 
-<!-- 背景漂浮的多根蒲公英 -->
+<!-- 背景飄浮的多根蒲公英（原本樣式＋多幾根毛） -->
 <div id="seeds" aria-hidden="true"></div>
 <audio id="bg-music" loop preload="auto"><source src="Summer.mp3" type="audio/mpeg"></audio>
 
@@ -546,7 +541,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
 
 <div class="scr off" id="s-steps"><div class="stp-bar"><button class="bk-btn" id="bk-btn" onclick="goBack()">←</button><div class="dots" id="dots"></div></div><div class="stp-body" id="stp-body"></div></div>
 
-<!-- 💻 電腦版左側漂浮垂直膠囊選單 -->
+<!-- 電腦版左側漂浮垂直膠囊選單 -->
 <nav id="desktop-nav" class="desktop-nav off" aria-label="主選單">
   <div class="dnav-indicator" id="dnav-indicator"></div>
   <div class="dtab-btn active" id="dtab-chat" onclick="switchTab('chat')"><span class="icon">💬</span><span>聊天</span></div>
@@ -554,7 +549,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
   <div class="dtab-btn" id="dtab-board" onclick="switchTab('board')"><span class="icon">🎨</span><span>白板</span></div>
 </nav>
 
-<!-- 📱 手機版左上角點開選單 -->
+<!-- 手機版左上角點開選單 -->
 <div id="mob-menu-pop" class="mob-menu-pop" role="menu">
   <div class="mob-drawer-item active" id="mtab-chat" onclick="switchTab('chat');toggleMobMenu(false)"><span>💬</span><span>聊天</span></div>
   <div class="mob-drawer-item" id="mtab-feed" onclick="switchTab('feed');toggleMobMenu(false)"><span>🌍</span><span>動態牆</span></div>
@@ -665,7 +660,7 @@ html,body{height:100%;min-height:100dvh;overflow:hidden;background:var(--cream);
   </div>
 </div>
 
-<!-- 🔍 全畫面放大鏡設定 -->
+<!-- 全畫面放大鏡設定 -->
 <div class="modal-overlay" id="setting-overlay" onclick="closeSetting(event)">
   <div class="set-card" onclick="closeSetting(event)">
     <div class="set-inner-wrap" onclick="event.stopPropagation()">
@@ -828,21 +823,30 @@ function toggleMobMenu(force){
   pop.classList.toggle('show');
 }
 
-function createDandelionSvg(w, h, seedIdx){
-  var puffs = 12;
-  var lines = '';
-  for(var i = 0; i < puffs; i++){
-    var ang = (i / puffs) * Math.PI * 2 + (seedIdx * 0.25);
-    var x2 = (Math.cos(ang) * 20).toFixed(1);
-    var y2 = (Math.sin(ang) * 20).toFixed(1);
-    lines += '<line x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '" stroke="#D4A017" stroke-width="1.2" opacity=".78"/>' +
-             '<circle cx="' + x2 + '" cy="' + y2 + '" r="2.7" fill="#E8B84B" opacity=".9"/>';
+/* 原有蒲公英 SVG 加上多幾根毛的生成函式 */
+function buildDandelionSvg(w, h, idx){
+  var baseDirs = [
+    [0, -22, 0.85], [16, -16, 0.85], [22, 0, 0.85], [16, 16, 0.85],
+    [0, 22, 0.85], [-16, 16, 0.85], [-22, 0, 0.85], [-16, -16, 0.7],
+    [9, -20, 0.75], [20, -9, 0.75], [20, 9, 0.75], [9, 20, 0.75],
+    [-9, 20, 0.75], [-20, 9, 0.75], [-20, -9, 0.75], [-9, -20, 0.72]
+  ];
+  var extraShift = (idx % 3) * 0.14;
+  var rays = '';
+  for(var i = 0; i < baseDirs.length; i++){
+    var ang = Math.atan2(baseDirs[i][1], baseDirs[i][0]) + extraShift;
+    var len = 21 + ((i + idx) % 3) * 2.5;
+    var x2 = (Math.cos(ang) * len).toFixed(1);
+    var y2 = (Math.sin(ang) * len).toFixed(1);
+    var op = baseDirs[i][2];
+    rays += '<line x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '" stroke="#D4A017" opacity="' + op + '"/>' +
+            '<circle cx="' + x2 + '" cy="' + y2 + '" r="3" fill="#E8B84B"/>';
   }
-  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 90 110" fill="none">' +
-    '<path d="M45 106 Q42 76 45 50" stroke="#5C8A3C" stroke-width="2.4" stroke-linecap="round"/>' +
-    '<path d="M45 80 Q34 73 27 67" stroke="#5C8A3C" stroke-width="1.6" stroke-linecap="round"/>' +
-    '<g transform="translate(45,30)">' + lines +
-    '<circle cx="0" cy="0" r="5.5" fill="#D4A017"/><circle cx="0" cy="0" r="3" fill="#FFF3C4"/></g></svg>';
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 90 100" fill="none">' +
+    '<path d="M45 98 Q43 70 45 50" stroke="#5C8A3C" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M45 75 Q35 68 28 62" stroke="#5C8A3C" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<g transform="translate(45,34)">' + rays +
+    '<circle cx="0" cy="0" r="6" fill="#D4A017"/><circle cx="0" cy="0" r="3.5" fill="#E8B84B"/></g></svg>';
 }
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/\n/g,'<br>');}
@@ -869,31 +873,14 @@ window.addEventListener('DOMContentLoaded', function(){
   setTheme(localStorage.getItem('dandelion_theme')||'light'); document.getElementById('m-on').classList.add('active');
   window.addEventListener('touchstart', function autoPlay(){toggleMusic(true);window.removeEventListener('touchstart', autoPlay);},{passive:true});
 
-  // 背景漂浮的多根蒲公英（14 根不同大小、角度、速度）
   var c=document.getElementById('seeds');
   for(var i=0;i<14;i++){
     var s=document.createElement('div');
     s.className='seed';
-    var w=Math.round(44 + (i % 4) * 14);
-    var h=Math.round(w * 1.22);
-    var leftPct = ((i * 7.3 + (i % 3) * 4) % 92) + 3;
-    var dx = ((i % 2 === 0 ? 1 : -1) * (45 + (i % 5) * 24));
-    var rotStart = ((i % 2 === 0 ? -1 : 1) * (6 + (i % 4) * 4)) + 'deg';
-    var rotMid = ((i % 2 === 0 ? 1 : -1) * (8 + (i % 3) * 4)) + 'deg';
-    var rotEnd = ((i % 2 === 0 ? -1 : 1) * (5 + (i % 3) * 3)) + 'deg';
-    var sc = (0.78 + (i % 4) * 0.14).toFixed(2);
-    var dur = (13 + (i % 5) * 3.2).toFixed(1) + 's';
-    var delay = -((i * 2.1) % 16).toFixed(1) + 's';
-    s.style.cssText =
-      'left:' + leftPct + '%;' +
-      '--dx:' + dx + 'px;' +
-      '--rot-start:' + rotStart + ';' +
-      '--rot-mid:' + rotMid + ';' +
-      '--rot-end:' + rotEnd + ';' +
-      '--sc:' + sc + ';' +
-      'animation-duration:' + dur + ';' +
-      'animation-delay:' + delay + ';';
-    s.innerHTML = createDandelionSvg(w, h, i);
+    var w=Math.round(34 + (i % 4) * 10);
+    var h=Math.round(w * 1.12);
+    s.style.cssText='left:'+(Math.random()*94)+'%;--dx:'+((Math.random()-.5)*140)+'px;animation-duration:'+(Math.random()*12+10)+'s;animation-delay:'+(Math.random()*18)+'s;';
+    s.innerHTML=buildDandelionSvg(w, h, i);
     c.appendChild(s);
   }
 
