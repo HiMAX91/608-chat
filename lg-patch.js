@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v11 - 清透邊緣折射玻璃版)
+/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v12 - 全按鈕液體玻璃折射＋自己訊息右側修正)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,55 +12,99 @@ var FESTIVALS = {
 };
 
 var css = `
-/* 1. 清透液體玻璃：中央幾乎全透明、無白霧/無白色反光塊，靠邊緣折射呈現真實玻璃感 */
+/* 1. 清透液體玻璃：中央清透、邊緣折射、無白色反光塊 */
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(1.5px) saturate(190%);
-  --bg-card:rgba(255,255,255,.06);
+  --glass-blur:blur(1.5px) saturate(195%);
+  --bg-card:rgba(255,255,255,.07);
+  --bg-btn:rgba(255,255,255,.09);
+  --bg-btn-pri:rgba(212,160,23,.28);
   --bg-input:rgba(255,255,255,.06);
   --bg-input-f:rgba(255,255,255,.14);
   --bg-hdr:rgba(255,255,255,.06);
   --bbl-other:rgba(255,255,255,.10);
   --bbl-self:rgba(255,244,208,.18);
-  --glass-border:1px solid rgba(255,255,255,.42);
+  --glass-border:1px solid rgba(255,255,255,.46);
   --glass-sheen:none;
   --glass-shadow:
-    0 10px 28px -12px rgba(61,44,26,.18),
-    inset 0 0 0 0.5px rgba(255,255,255,.35);
+    0 10px 26px -12px rgba(61,44,26,.18),
+    inset 0 0 0 0.5px rgba(255,255,255,.38);
 }
 [data-theme="dark"]{
-  --bg-card:rgba(255,255,255,.04);
+  --bg-card:rgba(255,255,255,.05);
+  --bg-btn:rgba(255,255,255,.07);
+  --bg-btn-pri:rgba(232,184,75,.24);
   --bg-input:rgba(255,255,255,.05);
   --bg-input-f:rgba(255,255,255,.10);
   --bg-hdr:rgba(20,14,9,.18);
   --bbl-other:rgba(255,255,255,.06);
   --bbl-self:rgba(232,184,75,.14);
-  --glass-border:1px solid rgba(255,235,195,.22);
+  --glass-border:1px solid rgba(255,235,195,.26);
   --glass-sheen:none;
   --glass-shadow:
-    0 12px 32px -12px rgba(0,0,0,.55),
-    inset 0 0 0 0.5px rgba(255,235,195,.18);
+    0 12px 30px -12px rgba(0,0,0,.55),
+    inset 0 0 0 0.5px rgba(255,235,195,.20);
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
 }
 
 /* 徹底移除會造成「白白一坨反光」的 ::after 遮罩 */
-.my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
+button::after,.my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
   display:none!important;
 }
 
-/* 玻璃容器：極低底色＋高通透度，實際邊緣折射由下方 SVG feDisplacementMap 動態套用 */
-.my-chip,.usr-row,.post-card,.pill.sec,.bk-btn,.mob-menu-btn,.mob-menu-pop,.desktop-nav,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel,.action-btn{
-  background:var(--bg-card)!important;
+/* 強制套用液體玻璃到「所有按鈕」與卡片容器 */
+button,
+.pill,.pill.sec,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,
+.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,
+.usr-row,.post-card,.mob-menu-pop,.desktop-nav,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
+  background:var(--bg-btn)!important;
   backdrop-filter:var(--glass-blur);
   -webkit-backdrop-filter:var(--glass-blur);
   border:var(--glass-border)!important;
   box-shadow:var(--glass-shadow)!important;
 }
+.usr-row,.post-card,.mob-menu-pop,.desktop-nav,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
+  background:var(--bg-card)!important;
+}
+
+/* 所有按鈕統一保留圓角與相對定位，方便折射與積雪帽 */
+button,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl{
+  position:relative;
+}
+button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-menu-btn):not(.set-close):not(.reply-bar-close):not(.t-opt):not(.action-btn):not(.like-btn):not(.del-post-btn){
+  border-radius:999px;
+  padding:6px 12px;
+}
+
+/* 主要動作按鈕：有色半透明液體玻璃（看得到後方折射，又保有主按鈕辨識度） */
+.pill.pri,.nb,.snd-btn{
+  background:var(--bg-btn-pri)!important;
+  color:var(--brown)!important;
+  border:1px solid rgba(212,160,23,.55)!important;
+  box-shadow:0 10px 24px -10px rgba(212,160,23,.35),inset 0 0 0 0.5px rgba(255,255,255,.45)!important;
+}
+[data-theme="dark"] .pill.pri,[data-theme="dark"] .nb,[data-theme="dark"] .snd-btn{
+  color:#FFF6E0!important;
+  border-color:rgba(245,211,130,.50)!important;
+}
+.nb svg,.snd-btn svg{fill:currentColor!important;}
+
+/* 次要按鈕與功能按鈕文字顏色確保清晰 */
+.pill.sec,.bk-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.action-btn,.like-btn{
+  color:var(--brown);
+}
+.del-post-btn{
+  color:#C0392B!important;
+  border-color:rgba(192,57,43,.45)!important;
+  background:rgba(192,57,43,.10)!important;
+}
+.like-btn.liked{color:#E74C3C!important;}
+
 .usr-row.grp{
-  background:rgba(232,184,75,.10)!important;
-  border:1px solid rgba(232,184,75,.42)!important;
+  background:rgba(232,184,75,.12)!important;
+  border:1px solid rgba(232,184,75,.45)!important;
 }
 .bbl{
   backdrop-filter:var(--glass-blur);
@@ -68,15 +112,11 @@ var css = `
   border:var(--glass-border);
   box-shadow:var(--glass-shadow);
 }
+.mw.self{align-self:flex-end!important;align-items:flex-end!important;}
+.mw.other{align-self:flex-start!important;align-items:flex-start!important;}
+.mw.self .mw-row{flex-direction:row-reverse!important;}
 .mw.self .bbl{background:var(--bbl-self)!important;}
 .mw.other .bbl{background:var(--bbl-other)!important;}
-.pill.pri,.nb,.snd-btn{
-  background:linear-gradient(145deg,rgba(232,184,75,.72),rgba(212,160,23,.78))!important;
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border:1px solid rgba(255,255,255,.45)!important;
-  box-shadow:0 8px 22px -8px rgba(212,160,23,.38)!important;
-}
 .dnav-indicator{
   background:rgba(255,255,255,.18)!important;
   border:1px solid rgba(255,255,255,.48)!important;
@@ -122,10 +162,12 @@ var css = `
   --bl:#A9C0B9;
   --gold:#E05A52;
   --gold-l:#F27D72;
-  --gold-p:rgba(224,90,82,.18);
+  --gold-p:rgba(224,90,82,.20);
   --bg-card:rgba(255,255,255,.07);
+  --bg-btn:rgba(255,255,255,.09);
+  --bg-btn-pri:rgba(46,138,102,.34);
   --bg-hdr:rgba(20,36,48,.22);
-  --glass-border:1px solid rgba(255,255,255,.32);
+  --glass-border:1px solid rgba(255,255,255,.34);
 }
 [data-festival="christmas"] .big-title::after{
   content:'2.0 · 🎄';
@@ -134,8 +176,8 @@ var css = `
 [data-festival="christmas"] .pill.pri,
 [data-festival="christmas"] .nb,
 [data-festival="christmas"] .snd-btn{
-  background:linear-gradient(145deg,rgba(46,138,102,.72),rgba(29,98,72,.78))!important;
-  border:1px solid rgba(255,255,255,.42)!important;
+  color:#FFFFFF!important;
+  border:1px solid rgba(130,230,185,.48)!important;
   box-shadow:0 8px 22px -8px rgba(20,70,52,.45)!important;
 }
 [data-festival="christmas"] .usr-row.grp{
@@ -159,24 +201,14 @@ var css = `
   width:100%;height:100%;display:block;overflow:visible;
   filter:drop-shadow(0 1px 2px rgba(10,22,34,.28));
 }
-[data-festival="christmas"] .pill,
-[data-festival="christmas"] .nb,
-[data-festival="christmas"] .bk-btn,
-[data-festival="christmas"] .snd-btn,
-[data-festival="christmas"] .att-btn,
-[data-festival="christmas"] .mob-menu-btn,
-[data-festival="christmas"] .set-close,
-[data-festival="christmas"] .t-opt,
-[data-festival="christmas"] .action-btn,
-[data-festival="christmas"] .like-btn,
-[data-festival="christmas"] .del-post-btn,
-[data-festival="christmas"] .my-chip{
-  position:relative;
+[data-festival="christmas"] button,
+[data-festival="christmas"] .my-chip,
+[data-festival="christmas"] .msg-opts-btn{
   overflow:visible;
 }
 
 /* 4. 2.0 排版與果凍 */
-.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.post-card,.bbl{
+button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.post-card,.bbl{
   transition:background .3s,box-shadow .3s,opacity .2s,color .2s,border-color .2s,transform .35s var(--ease-spring)
 }
 .lq{transition-property:background,box-shadow,opacity,color,border-color!important}
@@ -204,7 +236,7 @@ var css = `
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 5. 設定頁：全頁、整體文字靠左、清透玻璃卡片 */
+/* 5. 設定頁：全頁、整體文字靠左、清透玻璃卡片與玻璃按鈕 */
 #setting-overlay.modal-overlay{
   background:rgba(253,250,242,.72);
   backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);
@@ -234,13 +266,13 @@ var css = `
 #setting-overlay .av-zone{margin:0}
 #setting-overlay .av-btn{width:84px;height:84px;border:2px solid rgba(255,255,255,.75)}
 #setting-overlay .fi{background:var(--bg-input-f);border-radius:14px}
-#setting-overlay .theme-options{flex-direction:column;gap:2px}
-#setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border:none;background:transparent;box-shadow:none;border-radius:12px;padding:11px 12px;color:var(--brown);font-weight:500}
-#setting-overlay .t-opt.active{background:var(--gold-p);color:var(--gold);box-shadow:none;font-weight:700}
+#setting-overlay .theme-options{flex-direction:column;gap:6px}
+#setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border-radius:14px;padding:11px 14px;color:var(--brown);font-weight:500}
+#setting-overlay .t-opt.active{background:var(--gold-p)!important;color:var(--gold)!important;border-color:var(--gold)!important;font-weight:700}
 #setting-overlay .t-opt.active::after{content:'✓';margin-left:auto}
 #setting-overlay .set-inner-wrap>div:last-child{margin-top:6px}
 #setting-overlay .set-inner-wrap>div:last-child .pill{text-align:center}
-#setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B}
+#setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B!important}
 #setting-overlay.show .set-inner-wrap>*{animation:lgIn .6s var(--ease-spring) both}
 @keyframes lgIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 
@@ -277,8 +309,8 @@ for(var i = 0; i < 24; i++){
 snow.innerHTML = flakes;
 document.body.appendChild(snow);
 
-/* 為每個按鈕／控制項加上 SVG 積雪帽 */
-var BTN_SEL = '.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.my-chip';
+/* 為「每個按鈕」加上 SVG 積雪帽 */
+var BTN_SEL = 'button,.my-chip,.msg-opts-btn';
 function makeSnowCapSvg(){
   return '<svg viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M2,13 C12,13 16,5 28,6 C38,7 43,12 56,8 C69,4 78,11 91,7 C102,4 110,10 118,12 L118,16 C104,17 92,15 76,16 C58,17 42,15 24,16 C12,17 6,16 2,16 Z" fill="#FFFFFF" fill-opacity="0.95"/>' +
@@ -365,7 +397,7 @@ if(ov){
   };
 }
 
-/* 監聽動態新增的按鈕（例如動態牆的讚/留言/刪除按鈕） */
+/* 監聽動態新增的按鈕（動態牆/管理後台/聊天室操作鈕） */
 if(window.MutationObserver){
   new MutationObserver(function(ms){
     if(document.documentElement.getAttribute('data-festival') !== 'christmas') return;
@@ -380,7 +412,7 @@ if(window.MutationObserver){
   }).observe(document.body, { childList: true, subtree: true });
 }
 
-/* 核心：真正液體玻璃邊緣折射引擎（中央清透，邊緣彎曲後方背景，Chrome / Edge 即時運作） */
+/* 核心：液體玻璃邊緣折射引擎（套用至「所有按鈕」與主要玻璃容器） */
 (function initRimRefraction(){
   if(!window.CSS || !CSS.supports('backdrop-filter','url(#a) blur(1px)') || !window.ResizeObserver) return;
   var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -388,7 +420,7 @@ if(window.MutationObserver){
   svg.style.cssText = 'position:absolute;pointer-events:none;width:0;height:0';
   document.body.appendChild(svg);
 
-  var LENS = '.inp-area .inp-row,.my-chip,.desktop-nav,.bk-btn,.mob-menu-btn,.mob-menu-pop,.usr-row,.post-card,.pill,.nb,.snd-btn,.admin-card,.card,#setting-overlay .set-item';
+  var LENS = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,.inp-area .inp-row,.desktop-nav,.mob-menu-pop,.usr-row,.post-card,.admin-card,.card,#setting-overlay .set-item';
 
   function buildLensMap(w, h, rad, rimWidth){
     var q = .5, cw = Math.max(2, Math.round(w * q)), ch = Math.max(2, Math.round(h * q));
@@ -405,7 +437,6 @@ if(window.MutationObserver){
         if(L > 0){ nx = ox / L * sx; ny = oy / L * sy; }
         else if(qx > qy){ nx = sx; ny = 0; }
         else{ nx = 0; ny = sy; }
-        // 中央保持 0 位移（完全清透），靠近邊緣 b 像素內平滑彎折
         var t = Math.max(0, 1 + sd / b);
         var m = t * t * t;
         var k = (j * cw + i) * 4;
@@ -421,10 +452,10 @@ if(window.MutationObserver){
 
   function applyLens(el){
     var w = el.offsetWidth, h = el.offsetHeight;
-    if(w < 24 || h < 24) return;
+    if(w < 14 || h < 14) return;
     var r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-    var rim = Math.min(22, Math.min(w, h) * 0.34);
-    var scale = Math.min(36, Math.min(w, h) * 0.42);
+    var rim = Math.min(22, Math.min(w, h) * 0.38);
+    var scale = Math.min(34, Math.min(w, h) * 0.44);
     var id = 'lgR_' + w + 'x' + h + 'r' + r;
     if(!svg.querySelector('#' + id)){
       var f = document.createElementNS(NS, 'filter');
@@ -439,7 +470,7 @@ if(window.MutationObserver){
       f.firstChild.setAttribute('href', buildLensMap(w, h, r, rim));
       svg.appendChild(f);
     }
-    el.style.backdropFilter = 'url(#' + id + ') blur(1px) saturate(1.9)';
+    el.style.setProperty('backdrop-filter', 'url(#' + id + ') blur(1px) saturate(1.9)', 'important');
   }
 
   var ro = new ResizeObserver(function(es){
@@ -459,7 +490,7 @@ if(window.MutationObserver){
 
 /* 果凍彈簧 */
 (function(){
-  var SEL = '.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.set-close,.like-btn,.g-item,.post-card,.bbl',
+  var SEL = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.set-close,.like-btn,.g-item,.post-card,.bbl',
       K = 2*Math.PI/.45, Z = .55, act = new Map(), raf = 0, last = 0;
   function aim(o,e){var m = Math.min(28,Math.max(o.w,o.h)*.3); o.tx = cl((e.clientX-o.cx)*.3,-m,m); o.ty = cl((e.clientY-o.cy)*.3,-m,m);}
   function go(){if(!raf){last = performance.now(); raf = requestAnimationFrame(tick);}}
@@ -495,4 +526,42 @@ if(window.MutationObserver){
   ta.addEventListener('focus',function(){kick(0);}); ta.addEventListener('blur',function(){kick(0);});
   if(snd)snd.addEventListener('click',function(){kick(1);});
 })();
+
+/* 徹底修正：自己傳的訊息固定顯示在右側（不論是否改過密碼、換裝置、雜湊升級或前後空白） */
+(function patchSelfMessageSide(){
+  function getCurrentMe(){
+    if(typeof me !== 'undefined' && me) return String(me).trim();
+    try{ return String(localStorage.getItem('dandelion_me') || '').trim(); }catch(_){ return ''; }
+  }
+  function isOwnMsg(d){
+    var cur = getCurrentMe();
+    return !!(d && cur && String(d.name || '').trim() === cur);
+  }
+  function normalizeOwnData(d){
+    var curMe = (typeof me !== 'undefined' && me) ? me : getCurrentMe();
+    var curId = (typeof myId !== 'undefined') ? myId : '';
+    return Object.assign({}, d, { name: curMe, deviceId: curId });
+  }
+  function applyFix(){
+    if(typeof window.addBubble === 'function' && !window.addBubble.__lgSelfFixed){
+      var origAdd = window.addBubble;
+      window.addBubble = function(d, key){
+        if(isOwnMsg(d)) d = normalizeOwnData(d);
+        return origAdd.call(this, d, key);
+      };
+      window.addBubble.__lgSelfFixed = true;
+    }
+    if(typeof window.updateReadUI === 'function' && !window.updateReadUI.__lgSelfFixed){
+      var origRead = window.updateReadUI;
+      window.updateReadUI = function(key, d){
+        if(isOwnMsg(d)) d = normalizeOwnData(d);
+        return origRead.call(this, key, d);
+      };
+      window.updateReadUI.__lgSelfFixed = true;
+    }
+  }
+  applyFix();
+  window.addEventListener('DOMContentLoaded', applyFix);
+})();
+
 })();
