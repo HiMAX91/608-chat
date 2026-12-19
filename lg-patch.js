@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v8)
+/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v9)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,30 +12,32 @@ var FESTIVALS = {
 };
 
 var css = `
-/* 1. 清透液體玻璃：移除白白一坨反光與厚重內陰影，只留乾淨邊框與通透折射 */
+/* 1. 保留原本液體玻璃感：通透、微折射、細邊緣高光，不變死板實心 */
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(12px) saturate(185%);
-  --bg-card:rgba(255,255,255,.22);
-  --bg-hdr:rgba(253,250,242,.28);
-  --bbl-other:rgba(255,255,255,.68);
-  --bbl-self:rgba(255,246,214,.76);
-  --glass-border:1px solid rgba(255,255,255,.62);
-  --glass-sheen:none;
+  --glass-blur:blur(14px) saturate(205%) brightness(1.04);
+  --bg-card:rgba(255,255,255,.30);
+  --bg-hdr:rgba(253,250,242,.36);
+  --bbl-other:rgba(255,255,255,.70);
+  --bbl-self:rgba(255,246,214,.78);
+  --glass-border:1px solid rgba(255,255,255,.78);
+  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.18) 100%);
   --glass-shadow:
-    0 10px 26px -12px rgba(61,44,26,.16),
-    inset 0 1px 0 rgba(255,255,255,.55);
+    0 14px 34px -12px rgba(61,44,26,.18),
+    inset 0 1px 1px rgba(255,255,255,.82),
+    inset 0 -1px 2px rgba(255,255,255,.22);
 }
 [data-theme="dark"]{
-  --bg-card:rgba(46,33,21,.34);
-  --bg-hdr:rgba(31,22,14,.38);
+  --bg-card:rgba(46,33,21,.40);
+  --bg-hdr:rgba(31,22,14,.44);
   --bbl-other:rgba(45,31,20,.72);
   --bbl-self:rgba(74,54,34,.80);
-  --glass-border:1px solid rgba(245,211,130,.28);
-  --glass-sheen:none;
+  --glass-border:1px solid rgba(245,211,130,.34);
+  --glass-sheen:linear-gradient(155deg,rgba(255,242,204,.16) 0%,rgba(255,255,255,.02) 48%,rgba(232,184,75,.08) 100%);
   --glass-shadow:
-    0 12px 30px -12px rgba(0,0,0,.52),
-    inset 0 1px 0 rgba(255,235,195,.26);
+    0 16px 38px -12px rgba(0,0,0,.58),
+    inset 0 1px 1px rgba(255,235,195,.34),
+    inset 0 -1px 2px rgba(255,235,195,.10);
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
@@ -44,6 +46,15 @@ var css = `
 /* 關閉原本 ::after 斜向白光塊，避免白白一坨反光 */
 .my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
   display:none!important;
+}
+
+/* 確保玻璃卡片與按鈕都有 backdrop-filter 玻璃感 */
+.my-chip,.usr-row,.post-card,.pill.sec,.bk-btn,.mob-menu-btn,.mob-menu-pop,.desktop-nav,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr{
+  background:var(--glass-sheen),var(--bg-card);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:var(--glass-border);
+  box-shadow:var(--glass-shadow);
 }
 
 /* 2. 聖誕節背景層：預設不顯示；切換為聖誕節時換成冬夜雪景並隱藏蒲公英 */
@@ -77,7 +88,7 @@ var css = `
   100%{transform:translate3d(var(--fx,36px),106vh,0) rotate(320deg);opacity:0}
 }
 
-/* 3. 聖誕節色調＋每個按鈕/控制項頂部都有自然積雪帽（SVG 柔和雪堆，避免生硬圓點） */
+/* 3. 聖誕節玻璃色調＋每個按鈕頂部自然積雪帽 */
 [data-festival="christmas"]{
   --cream:#182937;
   --brown:#F7F5EE;
@@ -86,9 +97,10 @@ var css = `
   --gold:#E05A52;
   --gold-l:#F27D72;
   --gold-p:rgba(224,90,82,.18);
-  --bg-card:rgba(255,255,255,.16);
-  --bg-hdr:rgba(20,36,48,.42);
-  --glass-border:1px solid rgba(255,255,255,.36);
+  --bg-card:rgba(255,255,255,.18);
+  --bg-hdr:rgba(20,36,48,.40);
+  --glass-border:1px solid rgba(255,255,255,.42);
+  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 50%,rgba(224,90,82,.10) 100%);
 }
 [data-festival="christmas"] .big-title::after{
   content:'2.0 · 🎄';
@@ -105,14 +117,9 @@ var css = `
   display:none;
   z-index:4;
 }
-[data-festival="christmas"] .lg-snowcap{
-  display:block;
-}
+[data-festival="christmas"] .lg-snowcap{display:block}
 .lg-snowcap svg{
-  width:100%;
-  height:100%;
-  display:block;
-  overflow:visible;
+  width:100%;height:100%;display:block;overflow:visible;
   filter:drop-shadow(0 1px 2px rgba(10,22,34,.28));
 }
 [data-festival="christmas"] .pill,
@@ -130,14 +137,12 @@ var css = `
   overflow:visible;
 }
 [data-festival="christmas"] .pill.pri{
-  background:linear-gradient(145deg,rgba(46,138,102,.82),rgba(29,98,72,.86));
-  backdrop-filter:blur(10px) saturate(180%);
-  -webkit-backdrop-filter:blur(10px) saturate(180%);
+  background:linear-gradient(145deg,rgba(46,138,102,.76),rgba(29,98,72,.80));
   border:1px solid rgba(255,255,255,.45);
 }
 [data-festival="christmas"] .dnav-indicator{
-  background:linear-gradient(160deg,rgba(255,255,255,.34) 0%,rgba(224,90,82,.34) 100%);
-  border-color:rgba(255,255,255,.65);
+  background:linear-gradient(160deg,rgba(255,255,255,.32) 0%,rgba(224,90,82,.30) 100%);
+  border-color:rgba(255,255,255,.62);
 }
 [data-festival="christmas"] .dtab-btn.active{color:#FFE3DF}
 
@@ -170,18 +175,18 @@ var css = `
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 5. 設定頁：全頁、整體文字靠左、乾淨玻璃層次 */
+/* 5. 設定頁：全頁、整體文字靠左、玻璃層次 */
 #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.26),transparent 70%),rgba(253,250,242,.86);
-  backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.26),transparent 70%),rgba(253,250,242,.82);
+  backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
   align-items:stretch;justify-content:flex-start;opacity:0;transform:translate3d(0,28px,0);
   transition:opacity .3s ease,transform .6s var(--ease-spring),visibility .3s
 }
 [data-theme="dark"] #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(232,184,75,.18),transparent 70%),rgba(26,18,11,.90);
+  background:radial-gradient(60% 34% at 0% 0%,rgba(232,184,75,.18),transparent 70%),rgba(26,18,11,.88);
 }
 [data-festival="christmas"] #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(255,215,150,.16),transparent 70%),rgba(22,38,53,.90);
+  background:radial-gradient(60% 34% at 0% 0%,rgba(255,215,150,.16),transparent 70%),rgba(22,38,53,.88);
 }
 #setting-overlay.modal-overlay.show{opacity:1;transform:none}
 #setting-overlay,#setting-overlay *{text-align:left}
@@ -191,7 +196,7 @@ var css = `
 #setting-overlay .set-t{font-size:22px}
 #setting-overlay .set-close:hover{transform:scale(1.08)}
 #setting-overlay .set-item{
-  background:var(--bg-card);
+  background:var(--glass-sheen),var(--bg-card);
   backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
   border:var(--glass-border);box-shadow:var(--glass-shadow);
   border-radius:20px;padding:14px 16px;margin:0;position:relative
