@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v9)
+/* 蒲公英 2.0 補丁 (v10 - 全透明基準版＋節日主題)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,50 +12,59 @@ var FESTIVALS = {
 };
 
 var css = `
-/* 1. 保留原本液體玻璃感：通透、微折射、細邊緣高光，不變死板實心 */
+/* 1. 全透明模式：移除所有底色、白霧、反光與厚重陰影，只保留細邊框以辨識輪廓 */
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(14px) saturate(205%) brightness(1.04);
-  --bg-card:rgba(255,255,255,.30);
-  --bg-hdr:rgba(253,250,242,.36);
-  --bbl-other:rgba(255,255,255,.70);
-  --bbl-self:rgba(255,246,214,.78);
-  --glass-border:1px solid rgba(255,255,255,.78);
-  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.18) 100%);
-  --glass-shadow:
-    0 14px 34px -12px rgba(61,44,26,.18),
-    inset 0 1px 1px rgba(255,255,255,.82),
-    inset 0 -1px 2px rgba(255,255,255,.22);
+  --glass-blur:none;
+  --bg-card:transparent;
+  --bg-input:transparent;
+  --bg-input-f:transparent;
+  --bg-hdr:transparent;
+  --bbl-other:transparent;
+  --bbl-self:transparent;
+  --glass-border:1px solid rgba(122,92,58,.28);
+  --glass-sheen:none;
+  --glass-shadow:none;
 }
 [data-theme="dark"]{
-  --bg-card:rgba(46,33,21,.40);
-  --bg-hdr:rgba(31,22,14,.44);
-  --bbl-other:rgba(45,31,20,.72);
-  --bbl-self:rgba(74,54,34,.80);
-  --glass-border:1px solid rgba(245,211,130,.34);
-  --glass-sheen:linear-gradient(155deg,rgba(255,242,204,.16) 0%,rgba(255,255,255,.02) 48%,rgba(232,184,75,.08) 100%);
-  --glass-shadow:
-    0 16px 38px -12px rgba(0,0,0,.58),
-    inset 0 1px 1px rgba(255,235,195,.34),
-    inset 0 -1px 2px rgba(255,235,195,.10);
+  --bg-card:transparent;
+  --bg-input:transparent;
+  --bg-input-f:transparent;
+  --bg-hdr:transparent;
+  --bbl-other:transparent;
+  --bbl-self:transparent;
+  --glass-border:1px solid rgba(245,211,130,.32);
+  --glass-sheen:none;
+  --glass-shadow:none;
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
 }
 
-/* 關閉原本 ::after 斜向白光塊，避免白白一坨反光 */
+/* 關閉所有 ::after 反光遮罩 */
 .my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
   display:none!important;
 }
 
-/* 確保玻璃卡片與按鈕都有 backdrop-filter 玻璃感 */
-.my-chip,.usr-row,.post-card,.pill.sec,.bk-btn,.mob-menu-btn,.mob-menu-pop,.desktop-nav,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr{
-  background:var(--glass-sheen),var(--bg-card);
-  backdrop-filter:var(--glass-blur);
-  -webkit-backdrop-filter:var(--glass-blur);
-  border:var(--glass-border);
-  box-shadow:var(--glass-shadow);
+/* 所有卡片、按鈕、頂欄、輸入框、氣泡全面透明 */
+.my-chip,.usr-row,.usr-row.grp,.post-card,.pill.sec,.bk-btn,.mob-menu-btn,.mob-menu-pop,.desktop-nav,.dnav-indicator,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.bbl,.action-btn,.reply-bar,.gif-panel,.att-btn,.fi,.file-box,.quote-box,.sysmsg span{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:var(--glass-border)!important;
+  box-shadow:none!important;
 }
+
+/* 主要按鈕也改為全透明，文字與圖示改用主題色確保清晰可讀 */
+.pill.pri,.nb,.snd-btn{
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  color:var(--gold)!important;
+  border:1.5px solid var(--gold)!important;
+  box-shadow:none!important;
+}
+.nb svg,.snd-btn svg{fill:var(--gold)!important;}
 
 /* 2. 聖誕節背景層：預設不顯示；切換為聖誕節時換成冬夜雪景並隱藏蒲公英 */
 #lg-xmas-bg{
@@ -88,19 +97,16 @@ var css = `
   100%{transform:translate3d(var(--fx,36px),106vh,0) rotate(320deg);opacity:0}
 }
 
-/* 3. 聖誕節玻璃色調＋每個按鈕頂部自然積雪帽 */
+/* 3. 聖誕節色調＋每個按鈕頂部自然積雪帽 */
 [data-festival="christmas"]{
   --cream:#182937;
   --brown:#F7F5EE;
   --bm:#DCE6E2;
   --bl:#A9C0B9;
-  --gold:#E05A52;
-  --gold-l:#F27D72;
-  --gold-p:rgba(224,90,82,.18);
-  --bg-card:rgba(255,255,255,.18);
-  --bg-hdr:rgba(20,36,48,.40);
-  --glass-border:1px solid rgba(255,255,255,.42);
-  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 50%,rgba(224,90,82,.10) 100%);
+  --gold:#F27D72;
+  --gold-l:#FF9E94;
+  --gold-p:rgba(242,125,114,.18);
+  --glass-border:1px solid rgba(255,255,255,.38);
 }
 [data-festival="christmas"] .big-title::after{
   content:'2.0 · 🎄';
@@ -134,15 +140,8 @@ var css = `
 [data-festival="christmas"] .like-btn,
 [data-festival="christmas"] .del-post-btn,
 [data-festival="christmas"] .my-chip{
+  position:relative;
   overflow:visible;
-}
-[data-festival="christmas"] .pill.pri{
-  background:linear-gradient(145deg,rgba(46,138,102,.76),rgba(29,98,72,.80));
-  border:1px solid rgba(255,255,255,.45);
-}
-[data-festival="christmas"] .dnav-indicator{
-  background:linear-gradient(160deg,rgba(255,255,255,.32) 0%,rgba(224,90,82,.30) 100%);
-  border-color:rgba(255,255,255,.62);
 }
 [data-festival="christmas"] .dtab-btn.active{color:#FFE3DF}
 
@@ -175,18 +174,15 @@ var css = `
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 5. 設定頁：全頁、整體文字靠左、玻璃層次 */
+/* 5. 設定頁：全頁、整體文字靠左、元件全透明 */
 #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.26),transparent 70%),rgba(253,250,242,.82);
-  backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%);
+  background:var(--cream);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
   align-items:stretch;justify-content:flex-start;opacity:0;transform:translate3d(0,28px,0);
   transition:opacity .3s ease,transform .6s var(--ease-spring),visibility .3s
 }
-[data-theme="dark"] #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(232,184,75,.18),transparent 70%),rgba(26,18,11,.88);
-}
 [data-festival="christmas"] #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(255,215,150,.16),transparent 70%),rgba(22,38,53,.88);
+  background:linear-gradient(180deg,#162635 0%,#1F384A 55%,#264152 100%);
 }
 #setting-overlay.modal-overlay.show{opacity:1;transform:none}
 #setting-overlay,#setting-overlay *{text-align:left}
@@ -196,22 +192,22 @@ var css = `
 #setting-overlay .set-t{font-size:22px}
 #setting-overlay .set-close:hover{transform:scale(1.08)}
 #setting-overlay .set-item{
-  background:var(--glass-sheen),var(--bg-card);
-  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
-  border:var(--glass-border);box-shadow:var(--glass-shadow);
+  background:transparent!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:var(--glass-border);box-shadow:none;
   border-radius:20px;padding:14px 16px;margin:0;position:relative
 }
-#setting-overlay .set-item:nth-child(2){display:flex!important;align-items:center;gap:16px;background:none;border:none;box-shadow:none;padding:4px 0 6px}
+#setting-overlay .set-item:nth-child(2){display:flex!important;align-items:center;gap:16px;background:none!important;border:none!important;box-shadow:none!important;padding:4px 0 6px}
 #setting-overlay .av-zone{margin:0}
-#setting-overlay .av-btn{width:84px;height:84px;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(61,44,26,.18)}
-#setting-overlay .fi{background:var(--bg-input-f);border-radius:14px}
+#setting-overlay .av-btn{width:84px;height:84px;border:1.5px solid var(--gold);background:transparent}
+#setting-overlay .fi{background:transparent!important;border-radius:14px}
 #setting-overlay .theme-options{flex-direction:column;gap:2px}
-#setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border:none;background:transparent;box-shadow:none;border-radius:12px;padding:11px 12px;color:var(--brown);font-weight:500}
-#setting-overlay .t-opt.active{background:var(--gold-p);color:var(--gold);box-shadow:none;font-weight:700}
+#setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border:none;background:transparent!important;box-shadow:none;border-radius:12px;padding:11px 12px;color:var(--brown);font-weight:500}
+#setting-overlay .t-opt.active{color:var(--gold);border:1px solid var(--gold);font-weight:700}
 #setting-overlay .t-opt.active::after{content:'✓';margin-left:auto}
 #setting-overlay .set-inner-wrap>div:last-child{margin-top:6px}
 #setting-overlay .set-inner-wrap>div:last-child .pill{text-align:center}
-#setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B}
+#setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B;border-color:#C0392B!important}
 #setting-overlay.show .set-inner-wrap>*{animation:lgIn .6s var(--ease-spring) both}
 @keyframes lgIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 
