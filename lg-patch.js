@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋節日主題補丁
+/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v5)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,90 +7,142 @@ document.title = '蒲公英 2.0';
 
 var FEST_KEY = 'dandelion_festival_theme';
 var FESTIVALS = {
-  'default': { label: '預設（保留原背景）', badge: '' },
+  'default': { label: '預設', badge: '' },
   'christmas': { label: '聖誕節 🎄', badge: '🎄' }
 };
 
 var css = `
-/* 1. 強化液體玻璃強度（保留預設背景，不強制替換一週年極光） */
+/* 1. 真正的液體玻璃：清透折射 + 細膩高光邊緣，不糊成厚重實心塊 */
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(8px) saturate(225%) contrast(1.06) brightness(1.06);
-  --bg-card:rgba(255,255,255,.32);
+  --glass-blur:blur(10px) saturate(210%) brightness(1.06);
+  --bg-card:rgba(255,255,255,.30);
   --bg-hdr:rgba(253,250,242,.34);
-  --bbl-other:rgba(255,255,255,.72);
-  --bbl-self:rgba(255,246,214,.82);
-  --glass-border:1px solid rgba(255,255,255,.88);
-  --glass-sheen:linear-gradient(150deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.14) 44%,rgba(255,255,255,.46) 100%);
+  --bbl-other:rgba(255,255,255,.68);
+  --bbl-self:rgba(255,246,214,.78);
+  --glass-border:1px solid rgba(255,255,255,.82);
+  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.10) 45%,rgba(255,255,255,.36) 100%);
   --glass-shadow:
-    0 18px 38px -12px rgba(61,44,26,.25),
-    0 3px 10px -2px rgba(61,44,26,.14),
-    inset 0 1.8px 2.2px rgba(255,255,255,.98),
-    inset 0 -2.5px 5px rgba(255,255,255,.52),
-    inset 0 0 26px rgba(255,255,255,.22);
+    0 14px 32px -12px rgba(61,44,26,.18),
+    0 2px 8px -2px rgba(61,44,26,.10),
+    inset 0 1.2px 1.5px rgba(255,255,255,.92),
+    inset 0 -1.5px 3px rgba(255,255,255,.34);
 }
 [data-theme="dark"]{
-  --bg-card:rgba(46,33,21,.42);
+  --bg-card:rgba(46,33,21,.40);
   --bg-hdr:rgba(31,22,14,.44);
-  --bbl-other:rgba(45,31,20,.74);
-  --bbl-self:rgba(74,54,34,.82);
+  --bbl-other:rgba(45,31,20,.72);
+  --bbl-self:rgba(74,54,34,.80);
   --glass-shadow:
-    0 20px 42px -12px rgba(0,0,0,.66),
-    0 3px 10px -2px rgba(0,0,0,.45),
-    inset 0 1.8px 2.2px rgba(255,235,195,.48),
-    inset 0 -2.5px 5px rgba(255,235,195,.18),
-    inset 0 0 26px rgba(255,235,195,.08);
+    0 16px 36px -12px rgba(0,0,0,.58),
+    0 2px 8px -2px rgba(0,0,0,.38),
+    inset 0 1.2px 1.5px rgba(255,235,195,.38),
+    inset 0 -1.5px 3px rgba(255,235,195,.12);
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
 }
 
-/* 玻璃高光折射邊框 */
+/* 玻璃細亮邊（只勾勒邊緣，不覆蓋按鈕本體） */
 .my-chip,.usr-row,.post-card,.pill.sec,.bk-btn,.mob-menu-btn,.inp-row,.admin-card,.liquid-glass-modal,.card{position:relative}
 .my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
-  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.8px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 68%,rgba(255,255,255,.88));
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.06) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.72));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
 }
-[data-theme="dark"] .my-chip::after,[data-theme="dark"] .usr-row::after,[data-theme="dark"] .post-card::after,[data-theme="dark"] .pill.sec::after,[data-theme="dark"] .bk-btn::after,[data-theme="dark"] .desktop-nav::after,[data-theme="dark"] .inp-row::after{opacity:.65}
 
-/* 2. 聖誕節主題（僅在 data-festival="christmas" 時啟用，預設維持原背景） */
+/* 2. 節日背景層：預設保留原背景；聖誕節換成夜空/雪景漸層並隱藏蒲公英 */
+#lg-xmas-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  transition:opacity .45s ease;
+  background:
+    radial-gradient(80% 55% at 50% 0%,rgba(255,215,150,.22),transparent 65%),
+    radial-gradient(60% 45% at 15% 85%,rgba(46,125,91,.38),transparent 70%),
+    radial-gradient(60% 45% at 88% 80%,rgba(200,62,59,.30),transparent 70%),
+    linear-gradient(180deg,#162635 0%,#1F384A 52%,#2A4758 100%);
+}
+[data-theme="dark"][data-festival="christmas"] #lg-xmas-bg{
+  background:
+    radial-gradient(80% 55% at 50% 0%,rgba(255,190,110,.16),transparent 65%),
+    linear-gradient(180deg,#0C1520 0%,#122230 60%,#182A38 100%);
+}
+[data-festival="christmas"] #lg-xmas-bg{opacity:1}
+
+/* 聖誕節時隱藏原本飄浮的蒲公英，只露雪花 */
+[data-festival="christmas"] #seeds,
+[data-festival="christmas"] #ambient-orbs{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+#seeds,#ambient-orbs{transition:opacity .35s ease,visibility .35s ease}
+
+/* 飄雪層 */
 #lg-xmas-snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;display:none}
 [data-festival="christmas"] #lg-xmas-snow{display:block}
-.xmas-flake{position:absolute;top:-24px;color:rgba(255,255,255,.92);text-shadow:0 0 8px rgba(210,235,255,.85);animation:xmasFall var(--fd,9s) linear var(--fdelay,0s) infinite;will-change:transform}
+.xmas-flake{position:absolute;top:-24px;color:rgba(255,255,255,.92);text-shadow:0 0 8px rgba(210,238,255,.8);animation:xmasFall var(--fd,9s) linear var(--fdelay,0s) infinite;will-change:transform}
 @keyframes xmasFall{
   0%{transform:translate3d(0,-24px,0) rotate(0deg);opacity:0}
   12%{opacity:.95}
   88%{opacity:.85}
   100%{transform:translate3d(var(--fx,36px),106vh,0) rotate(320deg);opacity:0}
 }
+
+/* 聖誕節玻璃色調＋按鈕頂部薄雪帽（保留玻璃通透感，不變厚重實心塊） */
 [data-festival="christmas"]{
-  --gold:#C83E3B;
-  --gold-l:#E65C55;
-  --gold-p:rgba(200,62,59,.14);
-  --glass-border:1px solid rgba(255,245,240,.88);
-}
-[data-festival="christmas"] .pill.pri{
-  background:linear-gradient(145deg,#2E7D5B,#1E5B42);
-  box-shadow:0 10px 24px -6px rgba(30,91,66,.45),inset 0 1.5px 1.5px rgba(255,255,255,.8);
+  --cream:#182937;
+  --brown:#F7F5EE;
+  --bm:#DCE6E2;
+  --bl:#A9C0B9;
+  --gold:#E05A52;
+  --gold-l:#F27D72;
+  --gold-p:rgba(224,90,82,.18);
+  --bg-card:rgba(255,255,255,.16);
+  --bg-hdr:rgba(20,36,48,.42);
+  --glass-border:1px solid rgba(255,255,255,.36);
 }
 [data-festival="christmas"] .big-title::after{
   content:'2.0 · 🎄';
-  background:linear-gradient(145deg,#E65C55,#C83E3B);
+  background:linear-gradient(145deg,#E05A52,#B83630);
 }
+[data-festival="christmas"] .pill,
+[data-festival="christmas"] .nb,
+[data-festival="christmas"] .bk-btn,
+[data-festival="christmas"] .mob-menu-btn,
+[data-festival="christmas"] .my-chip,
 [data-festival="christmas"] .usr-row.grp{
-  background:linear-gradient(145deg,rgba(46,125,91,.22),rgba(200,62,59,.16));
-  border-color:rgba(230,92,85,.55);
+  overflow:visible;
+}
+[data-festival="christmas"] .pill::before,
+[data-festival="christmas"] .nb::before,
+[data-festival="christmas"] .bk-btn::before,
+[data-festival="christmas"] .mob-menu-btn::before,
+[data-festival="christmas"] .my-chip::before,
+[data-festival="christmas"] .usr-row.grp::before{
+  content:'';
+  position:absolute;
+  top:-3px;
+  left:10%;
+  right:10%;
+  height:7px;
+  border-radius:999px 999px 4px 4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(235,248,255,.68) 100%);
+  box-shadow:0 1px 4px rgba(180,220,245,.45);
+  pointer-events:none;
+}
+[data-festival="christmas"] .pill.pri{
+  background:linear-gradient(145deg,rgba(46,138,102,.78),rgba(29,98,72,.82));
+  backdrop-filter:blur(10px) saturate(180%);
+  -webkit-backdrop-filter:blur(10px) saturate(180%);
+  border:1px solid rgba(255,255,255,.45);
 }
 [data-festival="christmas"] .dnav-indicator{
-  background:linear-gradient(160deg,rgba(255,244,242,.92) 0%,rgba(230,92,85,.24) 100%);
-  border-color:rgba(255,255,255,.92);
+  background:linear-gradient(160deg,rgba(255,255,255,.36) 0%,rgba(224,90,82,.34) 100%);
+  border-color:rgba(255,255,255,.65);
 }
-[data-festival="christmas"] .dtab-btn.active{color:#C83E3B}
-[data-theme="dark"][data-festival="christmas"] .dtab-btn.active{color:#FF8A80}
+[data-festival="christmas"] .dtab-btn.active{color:#FFE3DF}
 
-/* 3. 果凍與打字光暈 */
+/* 3. 2.0 排版與果凍 */
 .pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.post-card,.bbl{
   transition:background .3s,box-shadow .3s,opacity .2s,color .2s,border-color .2s,transform .35s var(--ease-spring)
 }
@@ -99,12 +151,10 @@ var css = `
 .inp-row::before{
   content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
   opacity:var(--lvl,0);transform:scale(calc(1 + var(--lvl,0)*.05));
-  background:radial-gradient(70px 44px at 18% 55%,rgba(255,90,165,.58),transparent),
-             radial-gradient(80px 44px at 52% 45%,rgba(154,91,255,.48),transparent),
-             radial-gradient(70px 44px at 86% 55%,rgba(255,154,60,.58),transparent)
+  background:radial-gradient(70px 44px at 18% 55%,rgba(255,90,165,.55),transparent),
+             radial-gradient(80px 44px at 52% 45%,rgba(154,91,255,.45),transparent),
+             radial-gradient(70px 44px at 86% 55%,rgba(255,154,60,.55),transparent)
 }
-
-/* 4. 2.0 排版 */
 .big-title::after{content:'2.0';font-family:'Noto Sans TC',sans-serif;font-size:12px;letter-spacing:1px;margin-left:8px;padding:3px 9px;border-radius:99px;background:linear-gradient(145deg,var(--gold-l),var(--gold));color:#fff;vertical-align:super}
 .m-hdr{padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
 .m-hdr-t{font-size:20px;letter-spacing:2px}
@@ -121,12 +171,18 @@ var css = `
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 5. 設定頁：全頁、整體文字靠左、玻璃卡片層次 */
+/* 4. 設定頁：全頁、整體文字靠左、玻璃層次 */
 #setting-overlay.modal-overlay{
-  background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.42),transparent 70%),var(--cream);
-  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.32),transparent 70%),rgba(253,250,242,.82);
+  backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
   align-items:stretch;justify-content:flex-start;opacity:0;transform:translate3d(0,28px,0);
   transition:opacity .3s ease,transform .6s var(--ease-spring),visibility .3s
+}
+[data-theme="dark"] #setting-overlay.modal-overlay{
+  background:radial-gradient(60% 34% at 0% 0%,rgba(232,184,75,.20),transparent 70%),rgba(26,18,11,.86);
+}
+[data-festival="christmas"] #setting-overlay.modal-overlay{
+  background:radial-gradient(60% 34% at 0% 0%,rgba(255,215,150,.18),transparent 70%),rgba(22,38,53,.86);
 }
 #setting-overlay.modal-overlay.show{opacity:1;transform:none}
 #setting-overlay,#setting-overlay *{text-align:left}
@@ -142,15 +198,15 @@ var css = `
   border-radius:20px;padding:14px 16px;margin:0;position:relative
 }
 #setting-overlay .set-item::after{
-  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.95),transparent 45%,rgba(255,255,255,.72));
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),transparent 45%,rgba(255,255,255,.65));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)
 }
 #setting-overlay .set-item:nth-child(2){display:flex!important;align-items:center;gap:16px;background:none;border:none;box-shadow:none;padding:4px 0 6px}
 #setting-overlay .set-item:nth-child(2)::after{display:none}
 #setting-overlay .av-zone{margin:0}
-#setting-overlay .av-btn{width:84px;height:84px;border:2px solid #fff;box-shadow:0 4px 14px rgba(61,44,26,.18)}
+#setting-overlay .av-btn{width:84px;height:84px;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(61,44,26,.18)}
 #setting-overlay .fi{background:var(--bg-input-f);border-radius:14px}
 #setting-overlay .theme-options{flex-direction:column;gap:2px}
 #setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border:none;background:transparent;box-shadow:none;border-radius:12px;padding:11px 12px;color:var(--brown);font-weight:500}
@@ -172,6 +228,12 @@ var st = document.createElement('style');
 st.id = 'lg-patch';
 st.textContent = css;
 document.head.appendChild(st);
+
+/* 聖誕節背景層（預設透明不顯示） */
+var xmasBg = document.createElement('div');
+xmasBg.id = 'lg-xmas-bg';
+xmasBg.setAttribute('aria-hidden', 'true');
+document.body.insertBefore(xmasBg, document.body.firstChild);
 
 /* 聖誕節飄雪層 */
 var snow = document.createElement('div');
@@ -213,7 +275,7 @@ function injectFestivalSetting(){
   item.innerHTML =
     '<div class="set-lbl">節日主題</div>' +
     '<div class="theme-options">' +
-      '<button type="button" class="t-opt" id="fest-default" onclick="setFestivalTheme(\'default\')">預設（保留原背景）</button>' +
+      '<button type="button" class="t-opt" id="fest-default" onclick="setFestivalTheme(\'default\')">預設</button>' +
       '<button type="button" class="t-opt" id="fest-christmas" onclick="setFestivalTheme(\'christmas\')">聖誕節 🎄</button>' +
     '</div>';
   var items = inner.querySelectorAll('.set-item');
@@ -281,7 +343,7 @@ if(ov){
   addEventListener('pointerup',up); addEventListener('pointercancel',up);
 })();
 
-/* 折射（Chrome / Edge） */
+/* 折射（Chrome / Edge，降低位移尺度避免玻璃變形糊塊） */
 (function(){
   if(!window.CSS || !CSS.supports('backdrop-filter','url(#a) blur(1px)') || !window.ResizeObserver) return;
   var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
@@ -306,10 +368,10 @@ if(ov){
     if(!svg.querySelector('#'+id)){
       var f=document.createElementNS(NS,'filter'); f.id=id; f.setAttribute('color-interpolation-filters','sRGB'); f.setAttribute('filterUnits','userSpaceOnUse');
       f.setAttribute('x',0); f.setAttribute('y',0); f.setAttribute('width',w); f.setAttribute('height',h);
-      f.innerHTML='<feImage result="m" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="'+Math.min(44,h*.5).toFixed(0)+'" xChannelSelector="R" yChannelSelector="G"/>';
-      f.firstChild.setAttribute('href',map(w,h,r,Math.min(26,Math.min(w,h)/2))); svg.appendChild(f);
+      f.innerHTML='<feImage result="m" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="'+Math.min(16,h*.22).toFixed(0)+'" xChannelSelector="R" yChannelSelector="G"/>';
+      f.firstChild.setAttribute('href',map(w,h,r,Math.min(18,Math.min(w,h)/2))); svg.appendChild(f);
     }
-    el.style.backdropFilter='url(#'+id+') blur(2.5px) saturate(2.1)';
+    el.style.backdropFilter='url(#'+id+') blur(8px) saturate(1.9)';
   }
   var ro=new ResizeObserver(function(es){es.forEach(function(e){lens(e.target);});});
   function scan(n){if(n.matches&&n.matches(LENS))ro.observe(n); if(n.querySelectorAll)n.querySelectorAll(LENS).forEach(function(e){ro.observe(e);});}
