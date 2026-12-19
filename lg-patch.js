@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋設定頁整體靠左版 (v18)
+/* 蒲公英 2.0 強化液體玻璃質感版 (v19)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,35 +18,41 @@ var css = `
 *::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important;}
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(3.5px) saturate(185%);
-  --bg-card:rgba(255,255,255,.08);
-  --bg-btn:rgba(255,255,255,.10);
-  --bg-btn-pri:rgba(212,160,23,.28);
-  --bg-input:rgba(255,255,255,.06);
-  --bg-input-f:rgba(255,255,255,.14);
-  --bg-hdr:rgba(255,255,255,.06);
-  --bbl-other:rgba(255,255,255,.10);
-  --bbl-self:rgba(255,244,208,.18);
-  --glass-border:1px solid rgba(255,255,255,.48);
+  --glass-blur:blur(10px) saturate(215%) contrast(1.05) brightness(1.04);
+  --bg-card:rgba(255,255,255,.16);
+  --bg-btn:rgba(255,255,255,.19);
+  --bg-btn-pri:rgba(212,160,23,.34);
+  --bg-input:rgba(255,255,255,.14);
+  --bg-input-f:rgba(255,255,255,.26);
+  --bg-hdr:rgba(255,255,255,.14);
+  --bbl-other:rgba(255,255,255,.22);
+  --bbl-self:rgba(255,244,208,.30);
+  --glass-border:1px solid rgba(255,255,255,.72);
   --glass-sheen:none;
   --glass-shadow:
-    0 10px 26px -12px rgba(61,44,26,.18),
-    inset 0 0 0 0.5px rgba(255,255,255,.38);
+    0 14px 32px -12px rgba(61,44,26,.22),
+    0 2px 8px -2px rgba(61,44,26,.10),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 1px rgba(255,255,255,.36),
+    inset 0 0 14px rgba(255,255,255,.16);
 }
 [data-theme="dark"]{
-  --bg-card:rgba(255,255,255,.05);
-  --bg-btn:rgba(255,255,255,.07);
-  --bg-btn-pri:rgba(232,184,75,.24);
-  --bg-input:rgba(255,255,255,.05);
-  --bg-input-f:rgba(255,255,255,.10);
-  --bg-hdr:rgba(20,14,9,.18);
-  --bbl-other:rgba(255,255,255,.06);
-  --bbl-self:rgba(232,184,75,.14);
-  --glass-border:1px solid rgba(255,235,195,.26);
+  --bg-card:rgba(255,255,255,.08);
+  --bg-btn:rgba(255,255,255,.11);
+  --bg-btn-pri:rgba(232,184,75,.28);
+  --bg-input:rgba(255,255,255,.07);
+  --bg-input-f:rgba(255,255,255,.14);
+  --bg-hdr:rgba(24,17,10,.30);
+  --bbl-other:rgba(255,255,255,.10);
+  --bbl-self:rgba(232,184,75,.20);
+  --glass-border:1px solid rgba(255,235,195,.36);
   --glass-sheen:none;
   --glass-shadow:
-    0 12px 30px -12px rgba(0,0,0,.55),
-    inset 0 0 0 0.5px rgba(255,235,195,.20);
+    0 16px 36px -12px rgba(0,0,0,.62),
+    0 2px 8px -2px rgba(0,0,0,.38),
+    inset 0 1px 0 rgba(255,235,195,.46),
+    inset 0 -1px 1px rgba(255,235,195,.16),
+    inset 0 0 14px rgba(255,235,195,.07);
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
@@ -81,8 +87,12 @@ button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-men
 .pill.pri,.nb,.snd-btn{
   background:var(--bg-btn-pri)!important;
   color:var(--brown)!important;
-  border:1px solid rgba(212,160,23,.55)!important;
-  box-shadow:0 10px 24px -10px rgba(212,160,23,.35),inset 0 0 0 0.5px rgba(255,255,255,.45)!important;
+  border:1px solid rgba(255,244,210,.72)!important;
+  box-shadow:
+    0 12px 28px -10px rgba(212,160,23,.40),
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 2px rgba(212,160,23,.28),
+    inset 0 0 12px rgba(255,255,255,.18)!important;
 }
 [data-theme="dark"] .pill.pri,[data-theme="dark"] .nb,[data-theme="dark"] .snd-btn{
   color:#FFF6E0!important;
@@ -148,21 +158,28 @@ button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-men
   width:calc(100% - 14px);
   height:calc((100% - 16px) / 3);
   border-radius:36px;
-  background:rgba(255,255,255,.86);
-  border:1px solid rgba(255,255,255,.92);
+  background:rgba(255,255,255,.46);
+  backdrop-filter:blur(8px) saturate(200%);
+  -webkit-backdrop-filter:blur(8px) saturate(200%);
+  border:1px solid rgba(255,255,255,.88);
   box-shadow:
-    0 6px 16px -6px rgba(61,44,26,.20),
-    inset 0 1px 0 rgba(255,255,255,.95);
+    0 8px 20px -6px rgba(61,44,26,.22),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 2px rgba(255,255,255,.32),
+    inset 0 0 12px rgba(255,255,255,.22);
   pointer-events:none;
   z-index:1;
   will-change:transform;
 }
 [data-theme="dark"] .lg-dnav-pill{
-  background:rgba(78,58,36,.84);
-  border:1px solid rgba(245,211,130,.36);
+  background:rgba(232,184,75,.20);
+  backdrop-filter:blur(8px) saturate(190%);
+  -webkit-backdrop-filter:blur(8px) saturate(190%);
+  border:1px solid rgba(245,211,130,.46);
   box-shadow:
-    0 8px 20px -6px rgba(0,0,0,.52),
-    inset 0 1px 0 rgba(255,235,195,.28);
+    0 10px 24px -6px rgba(0,0,0,.56),
+    inset 0 1px 0 rgba(255,235,195,.42),
+    inset 0 0 12px rgba(232,184,75,.12);
 }
 [data-festival="christmas"] .lg-dnav-pill{
   background:rgba(255,255,255,.22);
@@ -615,9 +632,9 @@ if(window.MutationObserver){
         if(L > 0){ nx = ox / L * sx; ny = oy / L * sy; }
         else if(qx > qy){ nx = sx; ny = 0; }
         else{ nx = 0; ny = sy; }
-        /* 向內柔和折射（128 - nx * m * 127），避免把外部文字拉進邊緣造成重影 */
+        /* 向內柔和折射（128 - nx * m * 127），t^2 曲線讓厚玻璃曲邊更明顯且不產生重影 */
         var t = Math.max(0, 1 + sd / b);
-        var m = t * t * t;
+        var m = t * t;
         var k = (j * cw + i) * 4;
         d[k]     = Math.round(128 - nx * m * 127);
         d[k + 1] = Math.round(128 - ny * m * 127);
@@ -634,12 +651,12 @@ if(window.MutationObserver){
     if(w < 16 || h < 16) return;
     /* 若父層已經套過位移濾鏡（如卡片裡的按鈕），子層只用乾淨 blur，絕不疊加雙重位移重影 */
     if(el.parentElement && el.parentElement.closest && el.parentElement.closest('[data-lg-lens="1"]')){
-      el.style.setProperty('backdrop-filter', 'blur(3.5px) saturate(1.85)', 'important');
+      el.style.setProperty('backdrop-filter', 'blur(10px) saturate(2.15) contrast(1.05) brightness(1.04)', 'important');
       return;
     }
     var r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-    var rim = Math.min(12, Math.min(w, h) * 0.25);
-    var scale = Math.min(10, Math.min(w, h) * 0.18);
+    var rim = Math.min(16, Math.min(w, h) * 0.30);
+    var scale = Math.min(18, Math.min(w, h) * 0.28);
     var id = 'lgB_' + w + 'x' + h + 'r' + r;
     if(!svg.querySelector('#' + id)){
       var f = document.createElementNS(NS, 'filter');
@@ -655,7 +672,7 @@ if(window.MutationObserver){
       svg.appendChild(f);
     }
     el.setAttribute('data-lg-lens', '1');
-    el.style.setProperty('backdrop-filter', 'url(#' + id + ') blur(3.5px) saturate(1.85)', 'important');
+    el.style.setProperty('backdrop-filter', 'url(#' + id + ') blur(6px) saturate(2.1) contrast(1.05) brightness(1.04)', 'important');
   }
 
   var ro = new ResizeObserver(function(es){ es.forEach(function(e){ applyLens(e.target); }); });
