@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v7)
+/* 蒲公英 2.0 液體玻璃＋節日主題補丁 (v8)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +41,7 @@ var css = `
   :root{--ease-spring:linear(0,.18 7%,.62 15%,1.02 25%,1.14 33%,1.1 40%,.97 53%,.96 60%,1.01 75%,1)}
 }
 
-/* 關閉原本 ::after 斜向白光塊，避免出現「白白一坨反光」 */
+/* 關閉原本 ::after 斜向白光塊，避免白白一坨反光 */
 .my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
   display:none!important;
 }
@@ -77,7 +77,7 @@ var css = `
   100%{transform:translate3d(var(--fx,36px),106vh,0) rotate(320deg);opacity:0}
 }
 
-/* 聖誕節色調＋真正看得出來的按鈕頂部積雪 */
+/* 3. 聖誕節色調＋每個按鈕/控制項頂部都有自然積雪帽（SVG 柔和雪堆，避免生硬圓點） */
 [data-festival="christmas"]{
   --cream:#182937;
   --brown:#F7F5EE;
@@ -94,36 +94,40 @@ var css = `
   content:'2.0 · 🎄';
   background:linear-gradient(145deg,#E05A52,#B83630);
 }
+
+.lg-snowcap{
+  position:absolute;
+  top:-6px;
+  left:4%;
+  right:4%;
+  height:13px;
+  pointer-events:none;
+  display:none;
+  z-index:4;
+}
+[data-festival="christmas"] .lg-snowcap{
+  display:block;
+}
+.lg-snowcap svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+  filter:drop-shadow(0 1px 2px rgba(10,22,34,.28));
+}
 [data-festival="christmas"] .pill,
 [data-festival="christmas"] .nb,
 [data-festival="christmas"] .bk-btn,
+[data-festival="christmas"] .snd-btn,
+[data-festival="christmas"] .att-btn,
 [data-festival="christmas"] .mob-menu-btn,
-[data-festival="christmas"] .my-chip,
-[data-festival="christmas"] .usr-row.grp{
-  position:relative;
+[data-festival="christmas"] .set-close,
+[data-festival="christmas"] .t-opt,
+[data-festival="christmas"] .action-btn,
+[data-festival="christmas"] .like-btn,
+[data-festival="christmas"] .del-post-btn,
+[data-festival="christmas"] .my-chip{
   overflow:visible;
-}
-[data-festival="christmas"] .pill::before,
-[data-festival="christmas"] .nb::before,
-[data-festival="christmas"] .bk-btn::before,
-[data-festival="christmas"] .mob-menu-btn::before,
-[data-festival="christmas"] .my-chip::before,
-[data-festival="christmas"] .usr-row.grp::before{
-  content:'';
-  position:absolute;
-  top:-5px;
-  left:8%;
-  right:8%;
-  height:10px;
-  border-radius:14px 14px 6px 6px;
-  background:
-    radial-gradient(12px 9px at 20% 45%,#FFFFFF 68%,transparent 72%),
-    radial-gradient(16px 10px at 52% 35%,#FFFFFF 68%,transparent 72%),
-    radial-gradient(12px 9px at 82% 48%,#FFFFFF 68%,transparent 72%),
-    linear-gradient(180deg,#FFFFFF 0%,#E8F4FA 100%);
-  box-shadow:0 2px 5px rgba(10,22,34,.35);
-  pointer-events:none;
-  z-index:3;
 }
 [data-festival="christmas"] .pill.pri{
   background:linear-gradient(145deg,rgba(46,138,102,.82),rgba(29,98,72,.86));
@@ -137,7 +141,7 @@ var css = `
 }
 [data-festival="christmas"] .dtab-btn.active{color:#FFE3DF}
 
-/* 3. 2.0 排版與果凍 */
+/* 4. 2.0 排版與果凍 */
 .pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.post-card,.bbl{
   transition:background .3s,box-shadow .3s,opacity .2s,color .2s,border-color .2s,transform .35s var(--ease-spring)
 }
@@ -166,7 +170,7 @@ var css = `
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 4. 設定頁：全頁、整體文字靠左、乾淨玻璃層次 */
+/* 5. 設定頁：全頁、整體文字靠左、乾淨玻璃層次 */
 #setting-overlay.modal-overlay{
   background:radial-gradient(60% 34% at 0% 0%,rgba(255,214,120,.26),transparent 70%),rgba(253,250,242,.86);
   backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
@@ -239,11 +243,34 @@ for(var i = 0; i < 24; i++){
 snow.innerHTML = flakes;
 document.body.appendChild(snow);
 
+/* 為每個按鈕／控制項加上 SVG 積雪帽 */
+var BTN_SEL = '.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.my-chip';
+function makeSnowCapSvg(){
+  return '<svg viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M2,13 C12,13 16,5 28,6 C38,7 43,12 56,8 C69,4 78,11 91,7 C102,4 110,10 118,12 L118,16 C104,17 92,15 76,16 C58,17 42,15 24,16 C12,17 6,16 2,16 Z" fill="#FFFFFF" fill-opacity="0.95"/>' +
+    '</svg>';
+}
+function attachSnowCaps(root){
+  if(!root || !root.querySelectorAll) return;
+  var els = root.querySelectorAll(BTN_SEL);
+  for(var j = 0; j < els.length; j++){
+    var el = els[j];
+    if(el.querySelector('.lg-snowcap')) continue;
+    var cap = document.createElement('span');
+    cap.className = 'lg-snowcap';
+    cap.innerHTML = makeSnowCapSvg();
+    el.appendChild(cap);
+  }
+}
+
 /* 主題切換 API */
 function setFestivalTheme(mode){
   var fest = FESTIVALS[mode] ? mode : 'default';
   if(fest === 'default') document.documentElement.removeAttribute('data-festival');
-  else document.documentElement.setAttribute('data-festival', fest);
+  else{
+    document.documentElement.setAttribute('data-festival', fest);
+    attachSnowCaps(document.body);
+  }
   try{ localStorage.setItem(FEST_KEY, fest); }catch(_){}
   ['default','christmas'].forEach(function(k){
     var btn = document.getElementById('fest-' + k);
@@ -300,7 +327,23 @@ if(ov){
       ov.classList.add('show');
     }
     injectFestivalSetting();
+    attachSnowCaps(ov);
   };
+}
+
+/* 監聽動態新增的按鈕（例如動態牆的讚/留言/刪除按鈕） */
+if(window.MutationObserver){
+  new MutationObserver(function(ms){
+    if(document.documentElement.getAttribute('data-festival') !== 'christmas') return;
+    ms.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(n.nodeType === 1){
+          if(n.matches && n.matches(BTN_SEL)) attachSnowCaps(n.parentNode || document.body);
+          attachSnowCaps(n);
+        }
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 }
 
 /* 果凍彈簧 */
