@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋去重影參數對齊版 (v16)
+/* 蒲公英 2.0 液體玻璃＋設定頁整體靠左版 (v18)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,6 +13,9 @@ var FESTIVALS = {
 
 var css = `
 /* 1. 清透液體玻璃：中央清透、邊緣折射、無白色反光塊 */
+/* 全域隱藏右側與橫向捲軸（仍可正常滾動／觸控滑動） */
+*,html,body{scrollbar-width:none!important;-ms-overflow-style:none!important;}
+*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important;}
 .scr,.mw{will-change:auto!important}
 :root{
   --glass-blur:blur(3.5px) saturate(185%);
@@ -251,36 +254,51 @@ button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
 
-/* 5. 設定頁：全頁、整體文字靠左、清透玻璃卡片與玻璃按鈕 */
+/* 5. 設定頁：整個設定區塊與內部元素全部靠左對齊（取消原本 margin:0 auto 置中） */
 #setting-overlay.modal-overlay{
   background:rgba(253,250,242,.72);
   backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);
-  align-items:stretch;justify-content:flex-start;opacity:0;transform:translate3d(0,28px,0);
+  align-items:flex-start!important;justify-content:flex-start!important;opacity:0;transform:translate3d(0,28px,0);
   transition:opacity .3s ease,transform .6s var(--ease-spring),visibility .3s
 }
 [data-theme="dark"] #setting-overlay.modal-overlay{background:rgba(26,18,11,.80);}
 [data-festival="christmas"] #setting-overlay.modal-overlay{background:rgba(22,38,53,.80);}
 #setting-overlay.modal-overlay.show{opacity:1;transform:none}
-#setting-overlay,#setting-overlay *{text-align:left}
-#setting-overlay .set-card{transform:none!important;background:none;box-shadow:none;justify-content:flex-start;padding:calc(12px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
-#setting-overlay .set-inner-wrap{max-width:560px;width:100%;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none;padding:0;border-radius:0;display:flex;flex-direction:column;gap:12px}
-#setting-overlay .set-win-h{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;margin-bottom:6px}
+#setting-overlay,#setting-overlay *{text-align:left!important}
+#setting-overlay .set-card{
+  transform:none!important;background:none!important;box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;
+  padding:calc(14px + env(safe-area-inset-top)) clamp(18px,4vw,36px) calc(28px + env(safe-area-inset-bottom))!important
+}
+#setting-overlay .set-inner-wrap{
+  max-width:560px;width:100%;
+  margin:0!important;align-self:flex-start!important;
+  background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px
+}
+#setting-overlay .set-inner-wrap > *{width:100%}
+#setting-overlay .set-win-h{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;justify-items:start;margin-bottom:6px}
 #setting-overlay .set-t{font-size:22px}
 #setting-overlay .set-close:hover{transform:scale(1.08)}
 #setting-overlay .set-item{
   background:var(--bg-card);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
-  border:var(--glass-border);box-shadow:var(--glass-shadow);border-radius:20px;padding:14px 16px;margin:0;position:relative
+  border:var(--glass-border);box-shadow:var(--glass-shadow);border-radius:20px;padding:14px 16px;margin:0!important;position:relative
 }
-#setting-overlay .set-item:nth-child(2){display:flex!important;align-items:center;gap:16px;background:none;border:none;box-shadow:none;padding:4px 0 6px}
-#setting-overlay .av-zone{margin:0}
+#setting-overlay .set-item:nth-child(2){
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:16px;background:none!important;border:none!important;box-shadow:none!important;padding:4px 0 6px!important
+}
+#setting-overlay .av-zone{margin:0!important;justify-content:flex-start!important}
 #setting-overlay .av-btn{width:84px;height:84px;border:2px solid rgba(255,255,255,.75)}
 #setting-overlay .fi{background:var(--bg-input-f);border-radius:14px}
-#setting-overlay .theme-options{flex-direction:column;gap:6px}
+#setting-overlay .theme-options{flex-direction:column;align-items:stretch;gap:6px}
 #setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border-radius:14px;padding:11px 14px;color:var(--brown);font-weight:500}
 #setting-overlay .t-opt.active{background:var(--gold-p)!important;color:var(--gold)!important;border-color:var(--gold)!important;font-weight:700}
 #setting-overlay .t-opt.active::after{content:'✓';margin-left:auto}
-#setting-overlay .set-inner-wrap>div:last-child{margin-top:6px}
-#setting-overlay .set-inner-wrap>div:last-child .pill{text-align:center}
+#setting-overlay .set-inner-wrap>div:last-child{margin-top:6px!important;justify-content:flex-start!important}
+#setting-overlay .set-inner-wrap>div:last-child .pill{text-align:center!important}
 #setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B!important}
 #setting-overlay.show .set-inner-wrap>*{animation:lgIn .6s var(--ease-spring) both}
 @keyframes lgIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
