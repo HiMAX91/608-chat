@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 強化液體玻璃質感版 (v19)
+/* 蒲公英 2.0 強化液體玻璃＋設定頁選項去框版 (v20)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -310,10 +310,20 @@ button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,
 #setting-overlay .av-zone{margin:0!important;justify-content:flex-start!important}
 #setting-overlay .av-btn{width:84px;height:84px;border:2px solid rgba(255,255,255,.75)}
 #setting-overlay .fi{background:var(--bg-input-f);border-radius:14px}
-#setting-overlay .theme-options{flex-direction:column;align-items:stretch;gap:6px}
-#setting-overlay .t-opt{display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;border-radius:14px;padding:11px 14px;color:var(--brown);font-weight:500}
-#setting-overlay .t-opt.active{background:var(--gold-p)!important;color:var(--gold)!important;border-color:var(--gold)!important;font-weight:700}
-#setting-overlay .t-opt.active::after{content:'✓';margin-left:auto}
+#setting-overlay .theme-options{flex-direction:column;align-items:stretch;gap:2px}
+#setting-overlay .t-opt{
+  display:flex;justify-content:flex-start;align-items:center;gap:8px;width:100%;
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border-radius:12px;padding:10px 12px;color:var(--brown);font-weight:500
+}
+#setting-overlay .t-opt:hover{background:rgba(122,92,58,.08)!important}
+[data-theme="dark"] #setting-overlay .t-opt:hover{background:rgba(255,255,255,.06)!important}
+#setting-overlay .t-opt.active{
+  background:var(--gold-p)!important;color:var(--gold)!important;
+  border:none!important;box-shadow:none!important;font-weight:700
+}
+#setting-overlay .t-opt.active::after{display:inline!important;content:'✓';margin-left:auto}
 #setting-overlay .set-inner-wrap>div:last-child{margin-top:6px!important;justify-content:flex-start!important}
 #setting-overlay .set-inner-wrap>div:last-child .pill{text-align:center!important}
 #setting-overlay .set-inner-wrap>div:last-child .pill.sec{color:#C0392B!important}
@@ -647,6 +657,7 @@ if(window.MutationObserver){
   }
 
   function applyLens(el){
+    if(el.matches && el.matches('#setting-overlay .t-opt')) return;
     var w = el.offsetWidth, h = el.offsetHeight;
     if(w < 16 || h < 16) return;
     /* 若父層已經套過位移濾鏡（如卡片裡的按鈕），子層只用乾淨 blur，絕不疊加雙重位移重影 */
