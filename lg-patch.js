@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 液體玻璃＋自然滑動側邊欄＋節日主題補丁 (v15)
+/* 蒲公英 2.0 液體玻璃＋去重影參數對齊版 (v16)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,7 +15,7 @@ var css = `
 /* 1. 清透液體玻璃：中央清透、邊緣折射、無白色反光塊 */
 .scr,.mw{will-change:auto!important}
 :root{
-  --glass-blur:blur(1.5px) saturate(195%);
+  --glass-blur:blur(3.5px) saturate(185%);
   --bg-card:rgba(255,255,255,.08);
   --bg-btn:rgba(255,255,255,.10);
   --bg-btn-pri:rgba(212,160,23,.28);
@@ -98,24 +98,33 @@ button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-men
 .mw.self .bbl{background:var(--bbl-self)!important;}
 .mw.other .bbl{background:var(--bbl-other)!important;}
 
-/* 2. 側邊欄：單一清透液體玻璃膠囊（支援點擊與拖曳，滑動自然不生硬） */
+/* 2. 側邊欄（對齊 GlassTabs 參數：靜止膠囊清楚俐落、移動時微幅膨脹，絕不巢狀折射造成重影） */
 #dnav-indicator{display:none!important;}
 .desktop-nav{
-  background:var(--bg-card)!important;
-  backdrop-filter:var(--glass-blur)!important;
-  -webkit-backdrop-filter:var(--glass-blur)!important;
-  border:var(--glass-border)!important;
-  box-shadow:var(--glass-shadow)!important;
+  background:rgba(255,255,255,.38)!important;
+  backdrop-filter:blur(14px) saturate(180%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  box-shadow:0 12px 28px -10px rgba(61,44,26,.16),inset 0 1px 0 rgba(255,255,255,.7)!important;
   overflow:hidden!important;
   isolation:isolate;
   user-select:none;
   -webkit-user-select:none;
 }
+[data-theme="dark"] .desktop-nav{
+  background:rgba(38,28,18,.52)!important;
+  border:1px solid rgba(255,235,195,.22)!important;
+  box-shadow:0 14px 32px -10px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,235,195,.18)!important;
+}
+[data-festival="christmas"] .desktop-nav{
+  background:rgba(20,36,48,.46)!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+}
 .desktop-nav .dtab-btn{
   position:relative;
   z-index:2;
   color:var(--bm);
-  transition:color .28s ease,transform .32s var(--ease-spring)!important;
+  transition:color .2s ease!important;
 }
 .desktop-nav .dtab-btn:hover{
   color:var(--brown);
@@ -124,10 +133,10 @@ button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-men
   color:var(--gold);
 }
 .desktop-nav .dtab-btn span.icon{
-  transition:transform .36s var(--ease-spring)!important;
+  transition:transform .32s var(--ease-spring)!important;
 }
 .desktop-nav .dtab-btn.active span.icon{
-  transform:scale(1.12);
+  transform:scale(1.1);
 }
 .lg-dnav-pill{
   position:absolute;
@@ -136,31 +145,28 @@ button:not(.pill):not(.nb):not(.bk-btn):not(.snd-btn):not(.att-btn):not(.mob-men
   width:calc(100% - 14px);
   height:calc((100% - 16px) / 3);
   border-radius:36px;
-  background:rgba(255,255,255,.34);
-  backdrop-filter:blur(6px) saturate(190%);
-  -webkit-backdrop-filter:blur(6px) saturate(190%);
-  border:1px solid rgba(255,255,255,.68);
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(255,255,255,.92);
   box-shadow:
-    0 8px 20px -8px rgba(61,44,26,.22),
-    inset 0 1px 1px rgba(255,255,255,.75),
-    inset 0 -1px 2px rgba(255,255,255,.22);
+    0 6px 16px -6px rgba(61,44,26,.20),
+    inset 0 1px 0 rgba(255,255,255,.95);
   pointer-events:none;
   z-index:1;
   will-change:transform;
 }
 [data-theme="dark"] .lg-dnav-pill{
-  background:rgba(232,184,75,.16);
-  border:1px solid rgba(245,211,130,.38);
+  background:rgba(78,58,36,.84);
+  border:1px solid rgba(245,211,130,.36);
   box-shadow:
-    0 10px 24px -8px rgba(0,0,0,.55),
-    inset 0 1px 1px rgba(255,235,195,.30);
+    0 8px 20px -6px rgba(0,0,0,.52),
+    inset 0 1px 0 rgba(255,235,195,.28);
 }
 [data-festival="christmas"] .lg-dnav-pill{
-  background:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.22);
   border:1px solid rgba(255,255,255,.45);
   box-shadow:
-    0 8px 20px -8px rgba(10,22,34,.42),
-    inset 0 1px 1px rgba(255,255,255,.55);
+    0 6px 18px -6px rgba(10,22,34,.42),
+    inset 0 1px 0 rgba(255,255,255,.55);
 }
 
 /* 3. 聖誕節背景層：預設透明保留原背景；聖誕節切換冬夜雪景並隱藏蒲公英 */
@@ -565,7 +571,7 @@ if(window.MutationObserver){
   requestAnimationFrame(loop);
 })();
 
-/* 全按鈕邊緣折射（Chrome / Edge） */
+/* 全按鈕清透邊緣折射（對齊 Liquid Glass UI：向內細微 Bezel 折射 + blur 3.5px，徹底消除重影） */
 (function initRimRefraction(){
   if(!window.CSS || !CSS.supports('backdrop-filter','url(#a) blur(1px)') || !window.ResizeObserver) return;
   var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -573,7 +579,8 @@ if(window.MutationObserver){
   svg.style.cssText = 'position:absolute;pointer-events:none;width:0;height:0';
   document.body.appendChild(svg);
 
-  var LENS = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,.inp-area .inp-row,.desktop-nav,.lg-dnav-pill,.mob-menu-pop,.usr-row,.post-card,.admin-card,.card,#setting-overlay .set-item';
+  /* 注意：不對 .desktop-nav / .lg-dnav-pill 套巢狀位移濾鏡，避免父子疊加產生重影 */
+  var LENS = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,.inp-area .inp-row,.mob-menu-pop,.usr-row,.post-card,.admin-card,.card,#setting-overlay .set-item';
 
   function buildLensMap(w, h, rad, rimWidth){
     var q = .5, cw = Math.max(2, Math.round(w * q)), ch = Math.max(2, Math.round(h * q));
@@ -590,11 +597,12 @@ if(window.MutationObserver){
         if(L > 0){ nx = ox / L * sx; ny = oy / L * sy; }
         else if(qx > qy){ nx = sx; ny = 0; }
         else{ nx = 0; ny = sy; }
+        /* 向內柔和折射（128 - nx * m * 127），避免把外部文字拉進邊緣造成重影 */
         var t = Math.max(0, 1 + sd / b);
         var m = t * t * t;
         var k = (j * cw + i) * 4;
-        d[k]     = 128 + nx * m * 127;
-        d[k + 1] = 128 + ny * m * 127;
+        d[k]     = Math.round(128 - nx * m * 127);
+        d[k + 1] = Math.round(128 - ny * m * 127);
         d[k + 2] = 128;
         d[k + 3] = 255;
       }
@@ -605,11 +613,16 @@ if(window.MutationObserver){
 
   function applyLens(el){
     var w = el.offsetWidth, h = el.offsetHeight;
-    if(w < 14 || h < 14) return;
+    if(w < 16 || h < 16) return;
+    /* 若父層已經套過位移濾鏡（如卡片裡的按鈕），子層只用乾淨 blur，絕不疊加雙重位移重影 */
+    if(el.parentElement && el.parentElement.closest && el.parentElement.closest('[data-lg-lens="1"]')){
+      el.style.setProperty('backdrop-filter', 'blur(3.5px) saturate(1.85)', 'important');
+      return;
+    }
     var r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-    var rim = Math.min(22, Math.min(w, h) * 0.38);
-    var scale = Math.min(34, Math.min(w, h) * 0.44);
-    var id = 'lgR_' + w + 'x' + h + 'r' + r;
+    var rim = Math.min(12, Math.min(w, h) * 0.25);
+    var scale = Math.min(10, Math.min(w, h) * 0.18);
+    var id = 'lgB_' + w + 'x' + h + 'r' + r;
     if(!svg.querySelector('#' + id)){
       var f = document.createElementNS(NS, 'filter');
       f.id = id;
@@ -623,7 +636,8 @@ if(window.MutationObserver){
       f.firstChild.setAttribute('href', buildLensMap(w, h, r, rim));
       svg.appendChild(f);
     }
-    el.style.setProperty('backdrop-filter', 'url(#' + id + ') blur(1px) saturate(1.9)', 'important');
+    el.setAttribute('data-lg-lens', '1');
+    el.style.setProperty('backdrop-filter', 'url(#' + id + ') blur(3.5px) saturate(1.85)', 'important');
   }
 
   var ro = new ResizeObserver(function(es){ es.forEach(function(e){ applyLens(e.target); }); });
@@ -640,7 +654,7 @@ if(window.MutationObserver){
 /* 果凍彈簧 */
 (function(){
   var SEL = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.set-close,.like-btn,.g-item,.post-card,.bbl',
-      K = 2*Math.PI/.45, Z = .55, act = new Map(), raf = 0, last = 0;
+      K = 2*Math.PI/.42, Z = .42, act = new Map(), raf = 0, last = 0;
   function aim(o,e){var m = Math.min(28,Math.max(o.w,o.h)*.3); o.tx = cl((e.clientX-o.cx)*.3,-m,m); o.ty = cl((e.clientY-o.cy)*.3,-m,m);}
   function go(){if(!raf){last = performance.now(); raf = requestAnimationFrame(tick);}}
   function tick(t){
