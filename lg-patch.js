@@ -1,4 +1,4 @@
-/* 蒲公英 2.0 強化液體玻璃＋設定頁選項去框版 (v20)
+/* 蒲公英 2.0 強化液體玻璃＋便利貼動態牆版 (v21)
    用法：在 index.html 最底部加一行：<script src="lg-patch.js"></script> */
 (function(){
 var RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,7 +59,7 @@ var css = `
 }
 
 /* 徹底移除會造成「白白一坨反光」的 ::after 遮罩 */
-button::after,.my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
+button::after,.my-chip::after,.usr-row::after,.pill.sec::after,.bk-btn::after,.mob-menu-btn::after,.mob-menu-pop::after,.desktop-nav::after,.inp-row::after,.admin-card::after,.liquid-glass-modal::after,.card::after{
   display:none!important;
 }
 
@@ -67,14 +67,14 @@ button::after,.my-chip::after,.usr-row::after,.post-card::after,.pill.sec::after
 button,
 .pill,.pill.sec,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,
 .my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,
-.usr-row,.post-card,.mob-menu-pop,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
+.usr-row,.mob-menu-pop,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
   background:var(--bg-btn)!important;
   backdrop-filter:var(--glass-blur);
   -webkit-backdrop-filter:var(--glass-blur);
   border:var(--glass-border)!important;
   box-shadow:var(--glass-shadow)!important;
 }
-.usr-row,.post-card,.mob-menu-pop,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
+.usr-row,.mob-menu-pop,.inp-row,.admin-card,.liquid-glass-modal,.card,.m-hdr,.c-hdr,.reply-bar,.gif-panel{
   background:var(--bg-card)!important;
 }
 button,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl{position:relative;}
@@ -263,13 +263,238 @@ button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,
 .main-hero svg{width:46px;height:52px}
 .main-hero-t{grid-area:t;margin:0;font-size:22px;letter-spacing:4px}
 .main-hero-s{grid-area:s;margin:0;letter-spacing:3px}
-.usr-list-wrap,.feed-list{max-width:680px;gap:10px;padding:10px 18px 24px}
+.usr-list-wrap{max-width:680px;gap:10px;padding:10px 18px 24px}
 .usr-row{padding:12px 16px;border-radius:22px}
 .usr-div{margin:14px 0 2px;padding-left:6px}
-.post-card{border-radius:24px;padding:16px}
 .mw{max-width:80%}
 .bbl{border-radius:22px;padding:10px 14px}
 .inp-area{padding:0 14px}
+
+
+/* 4.5 動態牆：便利貼牆樣式（半透明磨砂粉彩便利貼＋紙膠帶＋微折角＋輕微手貼傾斜） */
+#s-feed .feed-list{
+  max-width:820px;
+  width:100%;
+  display:grid!important;
+  grid-template-columns:1fr;
+  align-items:start;
+  gap:22px;
+  padding:22px 20px 38px;
+}
+@media (min-width:740px){
+  #s-feed .feed-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+    padding:26px 24px 44px;
+  }
+}
+#s-feed .feed-list > :not(.post-card){
+  grid-column:1 / -1;
+}
+
+#s-feed .post-card{
+  position:relative!important;
+  overflow:visible!important;
+  border-radius:4px 4px 20px 4px!important;
+  padding:22px 18px 14px!important;
+  background:rgba(255,248,198,.86)!important;
+  backdrop-filter:blur(10px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(165%)!important;
+  border:1px solid rgba(226,200,118,.52)!important;
+  box-shadow:
+    0 12px 24px -10px rgba(61,44,26,.22),
+    0 3px 8px -2px rgba(61,44,26,.10),
+    inset 0 1px 0 rgba(255,255,255,.75)!important;
+  transform:rotate(-1.1deg);
+  transition:transform .38s var(--ease-spring),box-shadow .32s ease!important;
+  animation:none!important;
+}
+/* 五種柔和粉彩便利貼輪替＋自然手貼微傾斜 */
+#s-feed .post-card:nth-child(5n+1){
+  background:rgba(255,248,198,.86)!important;
+  border-color:rgba(228,202,118,.52)!important;
+  transform:rotate(-1.2deg);
+}
+#s-feed .post-card:nth-child(5n+2){
+  background:rgba(255,230,234,.86)!important;
+  border-color:rgba(235,176,188,.52)!important;
+  transform:rotate(1.1deg);
+}
+#s-feed .post-card:nth-child(5n+3){
+  background:rgba(224,247,233,.86)!important;
+  border-color:rgba(156,212,180,.52)!important;
+  transform:rotate(-0.7deg);
+}
+#s-feed .post-card:nth-child(5n+4){
+  background:rgba(224,240,255,.86)!important;
+  border-color:rgba(162,202,238,.52)!important;
+  transform:rotate(1.3deg);
+}
+#s-feed .post-card:nth-child(5n+5){
+  background:rgba(239,230,255,.86)!important;
+  border-color:rgba(194,174,236,.52)!important;
+  transform:rotate(-0.9deg);
+}
+
+#s-feed .post-card:hover{
+  transform:rotate(0deg) translateY(-4px) scale(1.015)!important;
+  box-shadow:
+    0 20px 34px -12px rgba(61,44,26,.28),
+    0 6px 14px -4px rgba(61,44,26,.14),
+    inset 0 1px 0 rgba(255,255,255,.85)!important;
+  z-index:5;
+}
+
+/* 頂部半透明紙膠帶 */
+#s-feed .post-card::before{
+  content:'';
+  position:absolute;
+  top:-10px;
+  left:50%;
+  width:72px;
+  height:20px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:rgba(255,255,255,.52);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  border-left:1px dashed rgba(122,92,58,.18);
+  border-right:1px dashed rgba(122,92,58,.18);
+  box-shadow:0 2px 6px rgba(61,44,26,.10);
+  pointer-events:none;
+  z-index:2;
+}
+#s-feed .post-card:nth-child(even)::before{
+  transform:translateX(-50%) rotate(2.2deg);
+}
+
+/* 右下角微折紙角 */
+#s-feed .post-card::after{
+  content:'';
+  display:block!important;
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:20px;
+  height:20px;
+  border-bottom-right-radius:18px;
+  background:linear-gradient(135deg,rgba(61,44,26,.12) 0%,rgba(61,44,26,.04) 48%,transparent 52%);
+  pointer-events:none;
+}
+
+/* 便利貼內文字微格線 */
+#s-feed .post-hdr{
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px dashed rgba(122,92,58,.20);
+}
+#s-feed .post-text{
+  line-height:26px;
+  padding:2px 4px 6px;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(122,92,58,.09) 25px,
+    rgba(122,92,58,.09) 26px
+  );
+  background-position:0 2px;
+}
+#s-feed .post-media{
+  padding:5px;
+  background:rgba(255,255,255,.88);
+  border-radius:10px;
+  border:none;
+  box-shadow:0 4px 12px rgba(61,44,26,.14);
+}
+#s-feed .post-ftr{
+  border-top:1px dashed rgba(122,92,58,.22);
+  padding-top:10px;
+}
+#s-feed .like-btn,
+#s-feed .del-post-btn{
+  background:rgba(255,255,255,.42)!important;
+  border:1px solid rgba(122,92,58,.16)!important;
+  box-shadow:none!important;
+}
+
+/* 深色模式便利貼 */
+[data-theme="dark"] #s-feed .post-card:nth-child(5n+1){background:rgba(82,70,38,.78)!important;border-color:rgba(232,196,104,.34)!important;}
+[data-theme="dark"] #s-feed .post-card:nth-child(5n+2){background:rgba(82,48,56,.78)!important;border-color:rgba(235,156,174,.32)!important;}
+[data-theme="dark"] #s-feed .post-card:nth-child(5n+3){background:rgba(40,70,56,.78)!important;border-color:rgba(146,214,178,.32)!important;}
+[data-theme="dark"] #s-feed .post-card:nth-child(5n+4){background:rgba(40,58,80,.78)!important;border-color:rgba(150,196,238,.32)!important;}
+[data-theme="dark"] #s-feed .post-card:nth-child(5n+5){background:rgba(62,48,82,.78)!important;border-color:rgba(190,166,236,.32)!important;}
+[data-theme="dark"] #s-feed .post-card::before{background:rgba(255,240,210,.22);border-color:rgba(255,240,210,.16);}
+[data-theme="dark"] #s-feed .post-card::after{background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 48%,transparent 52%);}
+[data-theme="dark"] #s-feed .post-text{
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(255,235,195,.10) 25px,
+    rgba(255,235,195,.10) 26px
+  );
+}
+[data-theme="dark"] #s-feed .post-media{background:rgba(255,255,255,.14);}
+[data-theme="dark"] #s-feed .like-btn,
+[data-theme="dark"] #s-feed .del-post-btn{background:rgba(0,0,0,.22)!important;border-color:rgba(255,235,195,.18)!important;}
+
+/* 聖誕節主題便利貼 */
+[data-festival="christmas"] #s-feed .post-card:nth-child(4n+1){background:rgba(42,88,68,.72)!important;border-color:rgba(170,232,200,.38)!important;}
+[data-festival="christmas"] #s-feed .post-card:nth-child(4n+2){background:rgba(116,46,50,.72)!important;border-color:rgba(246,178,176,.38)!important;}
+[data-festival="christmas"] #s-feed .post-card:nth-child(4n+3){background:rgba(44,72,96,.74)!important;border-color:rgba(182,220,248,.38)!important;}
+[data-festival="christmas"] #s-feed .post-card:nth-child(4n+4){background:rgba(98,82,46,.74)!important;border-color:rgba(248,224,158,.38)!important;}
+[data-festival="christmas"] #s-feed .post-card::before{background:rgba(255,255,255,.46);}
+
+/* 發布貼文彈窗也做成便利貼紙張感 */
+#post-overlay .set-card{
+  border-radius:6px 6px 24px 6px!important;
+  background:rgba(255,249,208,.92)!important;
+  border:1px solid rgba(226,200,118,.58)!important;
+  overflow:visible!important;
+}
+[data-theme="dark"] #post-overlay .set-card{
+  background:rgba(76,64,38,.90)!important;
+  border-color:rgba(232,196,104,.38)!important;
+}
+[data-festival="christmas"] #post-overlay .set-card{
+  background:rgba(36,68,58,.90)!important;
+  border-color:rgba(180,230,206,.42)!important;
+}
+#post-overlay .set-card::before{
+  content:'';
+  position:absolute;
+  top:-11px;
+  left:50%;
+  width:84px;
+  height:22px;
+  transform:translateX(-50%) rotate(-1.5deg);
+  background:rgba(255,255,255,.55);
+  border-left:1px dashed rgba(122,92,58,.18);
+  border-right:1px dashed rgba(122,92,58,.18);
+  box-shadow:0 2px 6px rgba(61,44,26,.12);
+  pointer-events:none;
+}
+#post-overlay #post-text{
+  line-height:26px;
+  background-color:rgba(255,255,255,.42)!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(122,92,58,.10) 25px,
+    rgba(122,92,58,.10) 26px
+  )!important;
+}
+[data-theme="dark"] #post-overlay #post-text{
+  background-color:rgba(0,0,0,.20)!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(255,235,195,.10) 25px,
+    rgba(255,235,195,.10) 26px
+  )!important;
+}
 
 /* 5. 設定頁：整個設定區塊與內部元素全部靠左對齊（取消原本 margin:0 auto 置中） */
 #setting-overlay.modal-overlay{
@@ -625,7 +850,7 @@ if(window.MutationObserver){
   document.body.appendChild(svg);
 
   /* 注意：不對 .desktop-nav / .lg-dnav-pill 套巢狀位移濾鏡，避免父子疊加產生重影 */
-  var LENS = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,.inp-area .inp-row,.mob-menu-pop,.usr-row,.post-card,.admin-card,.card,#setting-overlay .set-item';
+  var LENS = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.mob-menu-btn,.set-close,.reply-bar-close,.t-opt,.action-btn,.like-btn,.del-post-btn,.c-btn,.my-chip,.mob-drawer-item,.msg-opts-btn,.file-dl,.inp-area .inp-row,.mob-menu-pop,.usr-row,.admin-card,.card,#setting-overlay .set-item';
 
   function buildLensMap(w, h, rad, rimWidth){
     var q = .5, cw = Math.max(2, Math.round(w * q)), ch = Math.max(2, Math.round(h * q));
@@ -699,7 +924,7 @@ if(window.MutationObserver){
 
 /* 果凍彈簧 */
 (function(){
-  var SEL = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.set-close,.like-btn,.g-item,.post-card,.bbl',
+  var SEL = 'button,.pill,.nb,.bk-btn,.snd-btn,.att-btn,.my-chip,.usr-row,.t-opt,.action-btn,.mob-menu-btn,.mob-drawer-item,.set-close,.like-btn,.g-item,.bbl',
       K = 2*Math.PI/.42, Z = .42, act = new Map(), raf = 0, last = 0;
   function aim(o,e){var m = Math.min(28,Math.max(o.w,o.h)*.3); o.tx = cl((e.clientX-o.cx)*.3,-m,m); o.ty = cl((e.clientY-o.cy)*.3,-m,m);}
   function go(){if(!raf){last = performance.now(); raf = requestAnimationFrame(tick);}}
