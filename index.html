@@ -585,6 +585,20 @@ html.lg-gl .lgx::after{display:none}
 html.lg-gl .usr-row.grp.lgx{background:linear-gradient(145deg,rgba(245,208,110,.16),transparent)!important}
 html.lg-gl .inp-row.lgx:focus-within{background:rgba(255,255,255,.14)!important}
 html.lg-gl .m-hdr,html.lg-gl .c-hdr{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-bottom-color:transparent!important}
+
+/* ===== 設置頁用玻璃、深色模式修正、英文排版 ===== */
+html.lg-gl .lgb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lg-gl #setting-overlay.modal-overlay{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lg-set .scr,html.lg-set .desktop-nav,html.lg-set .mob-menu-pop{opacity:0!important;pointer-events:none!important}
+[data-theme="dark"] #setting-overlay.modal-overlay{background:radial-gradient(60% 34% at 0% 0%,rgba(232,184,75,.14),transparent 70%),var(--cream)}
+.set-profile .av-btn{border:2px solid rgba(255,255,255,.75)}
+[data-theme="dark"] .set-profile .av-btn{border-color:rgba(245,211,130,.5)}
+[data-theme="dark"] #setting-overlay .set-actions .danger{color:#FF8A7A}
+#setting-overlay.show .set-inner-wrap>:nth-child(8){animation-delay:.28s}
+html[lang="en"] .big-title{font-size:44px;letter-spacing:2px}
+html[lang="en"] .big-sub,html[lang="en"] .main-hero-s{letter-spacing:1px}
+html[lang="en"] .main-hero-t,html[lang="en"] .m-hdr-t,html[lang="en"] .c-hdr-t{letter-spacing:.5px}
+html[lang="en"] .pill{letter-spacing:.5px;padding-left:28px;padding-right:28px}
 </style>
 </head>
 <body>
@@ -765,6 +779,7 @@ html.lg-gl .m-hdr,html.lg-gl .c-hdr{background:none!important;backdrop-filter:no
       <div class="set-item"><div class="set-lbl">我的介紹 (選填)</div><input class="fi" id="set-bio" type="text" placeholder="寫點自我介紹吧…"></div>
       <div class="set-item"><div class="set-lbl">個人密碼變更</div><input class="fi" id="set-pwd" type="password" placeholder="留空代表不修改舊密碼"></div>
       <div class="set-item"><div class="set-lbl">介面主題</div><div class="theme-options"><button class="t-opt" id="t-light" onclick="setTheme('light')">淺色模式</button><button class="t-opt" id="t-dark" onclick="setTheme('dark')">深色模式</button></div></div>
+      <div class="set-item"><div class="set-lbl">語言 / Language</div><div class="theme-options"><button class="t-opt" id="l-zh" onclick="setLang('zh')">繁體中文</button><button class="t-opt" id="l-en" onclick="setLang('en')">English</button></div></div>
       <div class="set-item"><div class="set-lbl">背景音樂</div><div class="theme-options"><button class="t-opt" id="m-on" onclick="toggleMusic(true)">播放音樂</button><button class="t-opt" id="m-off" onclick="toggleMusic(false)">靜音模式</button></div></div>
       <div class="set-actions"><button class="pill sec danger" onclick="doLogout()">登 出</button><button class="pill pri" onclick="saveSettings()">保 存</button></div>
     </div>
@@ -1216,7 +1231,7 @@ function addBubble(d,key){
 function addSys(t){var s=document.createElement('div');s.className='sysmsg';s.innerHTML='<span>'+esc(t)+'</span>';document.getElementById('msgs').appendChild(s);var m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;}
 function fmtT(ts){var d=new Date(ts);return('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function fmtD(ts){var d=new Date(ts);return(d.getMonth()+1)+' 月 '+d.getDate()+' 日';}
-function resetAllChats(){if(me!==ADMIN_NAME)return;if(confirm('警告：確定清空所有資料？')&&prompt('輸入「確認清空」')==='確認清空'){if(db){db.ref('messages').remove();db.ref('private_messages').remove();db.ref('custom_group_messages').remove();db.ref('posts').remove();db.ref('whiteboard/strokes').remove();alert('清空完成');location.reload();}}}
+function resetAllChats(){if(me!==ADMIN_NAME)return;if(confirm('警告：確定清空所有資料？')&&/^(確認清空|CLEAR)$/.test(prompt('輸入「確認清空」')||'')){if(db){db.ref('messages').remove();db.ref('private_messages').remove();db.ref('custom_group_messages').remove();db.ref('posts').remove();db.ref('whiteboard/strokes').remove();alert('清空完成');location.reload();}}}
 function deleteCustomGroup(){if(confirm('解散群組？')){if(db&&currentGroupId){db.ref('custom_group_messages/'+currentGroupId).remove();db.ref('groups/'+currentGroupId).remove();alert('已解散！');backToMain();}}}
 
 /* 高效防卡頓渲染白板引擎 */
@@ -1270,6 +1285,99 @@ function setWbColor(color,idx){wbColor=color;setDrawMode('pen');for(var i=1;i<=5
     });
   }
 </script>
+<script>
+/* 蒲公英 2.0：語言（預設中文，可在設置切換英文） */
+(function(){
+var LANG=localStorage.getItem('dandelion_lang')==='en'?'en':'zh';
+var DICT={
+"蒲公英 2.0":"Dandelion 2.0","蒲公英":"Dandelion","我們的故事，隨風飄揚":"Our story, drifting on the wind","註 冊":"Sign up","登 入":"Log in",
+"主選單":"Main menu","聊天":"Chats","動態牆":"Feed","白板":"Whiteboard","開啟選單":"Open menu","查看設置...":"View settings...","608 我們的故事":"Class 608 · Our story",
+"進入系統管理員後台":"Open admin console","+ 發布貼文":"+ New post","🎨 共用白板":"🎨 Shared whiteboard","🗑️ 清空全班畫布":"🗑️ Clear whole board","✏️ 畫筆":"✏️ Pen","🧽 橡皮擦":"🧽 Eraser","粗細":"Size",
+"建立新貼文":"New post","分享你的心情或故事...":"Share a thought or a story...","📷 照片/影片":"📷 Photo / Video","發 佈":"Post","留言回覆":"Comments","留個言吧...":"Write a comment...",
+"管理員專屬後台":"Admin console","⚠️ 一鍵清空所有對話與貼文":"⚠️ Clear all chats and posts","全站使用者列表 (禁言後對方將無法傳送訊息/貼文/畫畫)":"All users (muted users can't send messages, post or draw)",
+"608 群組":"Class 608 group","608 班級群組":"Class 608 group","解散群組":"Disband group","傳檔案":"Send a file","說點什麼吧…":"Say something…","返回":"Back","個人設置":"Settings","點擊頭貼更換":"Tap photo to change",
+"我的介紹 (選填)":"About me (optional)","寫點自我介紹吧…":"Write a short intro…","個人密碼變更":"Change password","留空代表不修改舊密碼":"Leave blank to keep your current password",
+"介面主題":"Theme","淺色模式":"Light","深色模式":"Dark","背景音樂":"Background music","播放音樂":"Play","靜音模式":"Muted","登 出":"Log out","保 存":"Save",
+"建立新群組":"New group","群組名稱":"Group name","輸入專屬群組名稱...":"Enter a group name...","選擇邀請成員":"Choose members to invite","確 認 建 立":"Create",
+"雙指縮放或拖動照片調整範圍":"Pinch or drag to adjust","取消":"Cancel","裁切":"Crop",
+"選一張大頭貼":"Pick a profile photo","點擊圖示裁切範圍 📷":"Tap the icon to crop 📷","你的名字":"Your name","請填入真實姓名":"Please enter your real name","輸入姓名":"Enter your name",
+"Gmail 信箱 (選填)":"Gmail (optional)","沒有信箱可以直接按箭頭跳過喔！":"No email? Just tap the arrow to skip!","選填，可留空":"Optional, can be blank","設定個人密碼":"Set a password","請記牢密碼！":"Remember your password!",
+"班級密碼":"Class code","輸入班級密碼 🌼":"Enter the class code 🌼","輸入班級密碼":"Enter the class code","輸入註冊時的名字":"Enter the name you signed up with","你的真實姓名":"Your real name",
+"個人密碼":"Password","輸入設定的個人密碼":"Enter your password","點我選照片":"Tap to pick a photo",
+"⚠️ 欄位不能空白":"⚠️ This field can't be empty","❌ 名字不能包含特殊符號":"❌ Name can't contain special characters","❌ 請填寫正確的 Gmail":"❌ Please enter a valid Gmail",
+"❌ 密碼錯誤":"❌ Wrong password","❌ 名字已被使用":"❌ Name already taken","❌ 帳號不存在":"❌ Account not found",
+"你沒有權限！":"You don't have permission!","讀取中...":"Loading...","未設定信箱":"No email set","無紀錄":"No record","解除禁言":"Unmute","🚫 禁言":"🚫 Mute","🚫 您目前已被管理員禁言":"🚫 You have been muted by the admin",
+"大家的聊天室":"Everyone's chat room","我的群組":"My groups","+ 建立群組":"+ New group","專屬群組":"Private group","私密聊天":"Direct messages","來聊天吧！":"Let's chat!",
+"只能上傳照片/影片！":"Only photos or videos can be uploaded!","影片勿超過 8MB！":"Videos must be under 8 MB!","🚫 禁言中":"🚫 You are muted","請輸入文字或選擇照片":"Enter some text or choose a photo",
+"發佈中...":"Posting...","失敗":"Failed","刪除這篇？":"Delete this post?","沒有貼文🌿":"No posts yet 🌿","刪除":"Delete","💬 留言":"💬 Comment","留言":"Comment","讚":"Like","無留言":"No comments yet","刪除留言？":"Delete this comment?",
+"無其他使用者":"No other users","請輸入名稱":"Please enter a name","請選擇成員":"Please choose members","歡迎來到聊天室":"Welcome to the chat room","登出？":"Log out?",
+"已讀":"Read","全部已讀":"Read by all","收回？":"Recall this message?","🌬️ 已收回":"🌬️ Message recalled","動圖勿超過 2MB":"GIFs must be under 2 MB","影片勿超過 8MB":"Videos must be under 8 MB","檔案過大":"File is too large",
+"回覆":"Reply","收回":"Recall","警告：確定清空所有資料？":"Warning: clear all data?","輸入「確認清空」":'Type "CLEAR" to confirm',"清空完成":"All cleared","解散群組？":"Disband this group?","已解散！":"Group disbanded!",
+"僅管理員可用":"Admin only","清空畫布？":"Clear the board?"
+};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var PAT=[
+ [/^(.+) 加入了蒲公英 🌼$/,function(m,a){return a+' joined Dandelion 🌼'}],
+ [/^(\S+) 回覆 (.+)：「([\s\S]*)」$/,function(m,e,a,b){return e+' Replying to '+a+': "'+b+'"'}],
+ [/^(\S+) 回覆 (.+)$/,function(m,e,a){return e+' Reply to '+a}],
+ [/^(\d+) 人已讀$/,function(m,a){return 'Read by '+a}],
+ [/^確定對 (.+) 執行(禁言|解除禁言)？$/,function(m,a,b){return (b==='禁言'?'Mute ':'Unmute ')+a+'?'}],
+ [/^🔑 密碼: ([\s\S]*)$/,function(m,a){return '🔑 Password: '+(DICT[a]||a)}],
+ [/^📧 ([\s\S]*)$/,function(m,a){return '📧 '+(DICT[a]||a)}],
+ [/^(── )?(\d+) 月 (\d+) 日( ──|\s[\s\S]*)?$/,function(m,p,mo,d,rest){return (p||'')+MON[mo-1]+' '+d+(rest||'')}]
+];
+var CJK=/[\u3000-\u9fff\uff00-\uffef]/;
+function tr(s){
+ var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),c=m[2];
+ if(!c||!CJK.test(c))return s;
+ var r=DICT[c];
+ if(r===undefined)for(var i=0;i<PAT.length;i++){var x=PAT[i][0].exec(c);if(x){r=PAT[i][1].apply(null,x);break}}
+ return r===undefined?s:m[1]+r+m[3];
+}
+var TN=new WeakMap(),AT=['placeholder','title','aria-label'];
+function doText(n){
+ var st=TN.get(n),cur=n.data;
+ if(!(st&&st.en!==null&&cur===st.en)){st={zh:cur,en:null};TN.set(n,st)}
+ if(LANG==='en'){var e=tr(st.zh);st.en=e;if(cur!==e)n.data=e}
+ else if(cur!==st.zh){n.data=st.zh;st.en=null}
+}
+function doAttr(el,a){
+ var v=el.getAttribute(a);if(v===null)return;
+ var m=el._lg||(el._lg={}),st=m[a];
+ if(!(st&&st.en!==null&&v===st.en)){st=m[a]={zh:v,en:null}}
+ if(LANG==='en'){var e=tr(st.zh);st.en=e;if(v!==e)el.setAttribute(a,e)}
+ else if(v!==st.zh){el.setAttribute(a,st.zh);st.en=null}
+}
+function walk(n){
+ if(n.nodeType===3){doText(n);return}
+ if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
+ AT.forEach(function(a){doAttr(n,a)});
+ for(var c=n.firstChild;c;c=c.nextSibling)walk(c);
+}
+new MutationObserver(function(ms){
+ if(LANG!=='en')return;
+ ms.forEach(function(m){
+  if(m.type==='childList')m.addedNodes.forEach(walk);
+  else if(m.type==='characterData')doText(m.target);
+  else if(m.type==='attributes')doAttr(m.target,m.attributeName);
+ });
+}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+['alert','confirm','prompt'].forEach(function(k){var o=window[k].bind(window);window[k]=function(m,d){return o(LANG==='en'?tr(String(m)):m,d)}});
+window.setLang=function(l){
+ LANG=l==='en'?'en':'zh';localStorage.setItem('dandelion_lang',LANG);
+ document.documentElement.lang=LANG==='en'?'en':'zh-TW';
+ walk(document.body);
+ document.title=LANG==='en'?'Dandelion 2.0':'蒲公英 2.0';
+ var z=document.getElementById('l-zh'),e=document.getElementById('l-en');
+ if(z)z.classList.toggle('active',LANG==='zh');if(e)e.classList.toggle('active',LANG==='en');
+};
+window.getLang=function(){return LANG};
+setLang(LANG);
+/* 設置頁開啟時，讓底下的畫面淡出，玻璃才看得到背景 */
+var so=document.getElementById('setting-overlay');
+if(so)new MutationObserver(function(){document.documentElement.classList.toggle('lg-set',so.classList.contains('show'))}).observe(so,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <script>
 /* 推播通知：到 Firebase Console → 專案設定 → Cloud Messaging → 網頁推播憑證，把金鑰貼在下面，沒貼就不會啟用 */
@@ -1296,7 +1404,7 @@ var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
    ['x','y','s'].forEach(function(k){var v='v'+k,a=-K*K*(o[k]-o['t'+k])-2*Z*K*o[v];o[v]+=a*dt;o[k]+=o[v]*dt});
    if(!o.down&&Math.abs(o.x)<.05&&Math.abs(o.y)<.05&&Math.abs(o.s-1)<.003&&Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.vs)<.05){
     el.style.removeProperty('transform');el.classList.remove('lq');act.delete(el);return}
-   el.style.setProperty('transform','translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) scale('+(o.s*(1+Math.abs(o.x)/o.w*1.2)).toFixed(4)+','+(o.s*(1+Math.abs(o.y)/o.h*1.2)).toFixed(4)+')','important')});
+   el.style.setProperty('transform','translate3d('+o.x.toFixed(2)+'px,'+o.y.toFixed(2)+'px,0) scale('+(o.s*(1+Math.abs(o.x)/Math.max(80,o.w*.35)*.5)).toFixed(4)+','+(o.s*(1+Math.abs(o.y)/Math.max(80,o.h*.35)*.5)).toFixed(4)+')','important')});
   if(act.size)go()}
  addEventListener('pointerdown',function(e){
   if(RM.matches||!e.target.closest)return;var el=e.target.closest(SEL);if(!el)return;
@@ -1310,7 +1418,7 @@ var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
 /* ---------- WebGL 液態玻璃：背景 + 每個玻璃元件的折射都由畫布畫出（iPhone 也有） ---------- */
 (function(){
- var N=16,STR=90,THK=38,DISP=.35,MAG=.06,PAT_IN=.7,PAT_OUT=.2; /* PAT_OUT：玻璃外面那些極淡線條的濃度，設 0 就完全是原背景 */
+ var N=16,STR=90,THK=38,DISP=.45,MAG=.06,PAT_IN=.9,PAT_OUT=.18; /* PAT_OUT：玻璃外面那些極淡線條的濃度，設 0 就完全是原背景 */
  var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
  var FS=`
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -1318,7 +1426,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-#define N 16
+#define N __N__
 uniform vec2 R;uniform float T,Dk,U,str,thk,disp,mag,pin,pout;uniform vec4 uR[N],uP[N];
 float sdRR(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 uniform vec4 uO[3],uC0[3],uC1[3],uG[3];uniform vec3 uBase;
@@ -1331,7 +1439,8 @@ void pat(vec2 p,out float L,out float D){
  float rr=length(u-vec2(.8,.25)*ar);
  float a1=1.-smoothstep(.04,.046,r1),a2=1.-smoothstep(.003,.007,r2),a3=1.-smoothstep(.003,.007,r3);
  float a4=smoothstep(.44,.5,abs(fract(rr*22.)-.5))*(1.-smoothstep(.05,.55,rr));
- L=max(a1*.6,a3*.8);D=max(a2*.7,a4*.3);
+ float q5=fract(dot(u-ar*.5,dir)*2.3+.37),a5=1.-smoothstep(.003,.008,min(q5,1.-q5)/2.3);
+ L=max(a1*.6,a3*.8);D=max(max(a2*.7,a4*.3),a5*.5);
 }
 vec3 bg(vec2 p,float ps){
  vec3 col=uBase;
@@ -1357,7 +1466,7 @@ void main(){
   vec2 hh=r.zw*.5,q=p-(r.xy+hh);
   float d=sdRR(q,hh,pp.x);
   sh=max(sh,1.-smoothstep(0.,26.*U,sdRR(q-vec2(0.,10.*U),hh,pp.x)));
-  if(d<best){best=d;br=r;bp=pp;}
+  if(d<2.*U){best=d;br=r;bp=pp;}
  }
  vec4 outc=vec4(0.,0.,0.,.2*sh*(1.-Dk*.3));
  float pL,pD;pat(p,pL,pD);
@@ -1366,25 +1475,29 @@ void main(){
  outc=ov+outc*(1.-ov.a);
  if(best>2.*U){gl_FragColor=outc;return;}
  vec2 hh=br.zw*.5,c=br.xy+hh,q=p-c;
- float rad=bp.x,mh=min(hh.x,hh.y);
- float th=min(thk,mh*.95),depth=-best,t=clamp(1.-depth/th,0.,1.);
+ float kd=floor(bp.y*.1+.001),tn=bp.y-kd*10.,rad=bp.x,mh=min(hh.x,hh.y);
+ float th=min(thk*(1.-.6*kd),mh*.95),depth=-best,t=clamp(1.-depth/th,0.,1.);
  vec2 e=vec2(1.,0.);
  vec2 n=normalize(vec2(sdRR(q+e.xy,hh,rad)-sdRR(q-e.xy,hh,rad),sdRR(q+e.yx,hh,rad)-sdRR(q-e.yx,hh,rad))+vec2(1e-5));
- float m=str*t*t*clamp(mh/(50.*U),.35,1.);
+ float m=str*t*t*clamp(mh/(50.*U),.35,1.)*(1.-.5*kd);
  vec2 c0=c+q*(1.-mag*(1.-t));
- float ps=clamp(pin-bp.y*.8,.25,pin);
+ float ps=clamp(pin-tn*.8,.25,pin);
  vec3 col=vec3(bg(c0+n*m*(1.-disp),ps).r,bg(c0+n*m,ps).g,bg(c0+n*m*(1.+disp),ps).b);
  vec2 L=normalize(vec2(-.55,-.8));float ndl=dot(n,L);
- col=mix(col,mix(vec3(1.,.985,.95),vec3(.12,.08,.05),Dk),bp.y);
- col*=1.-.14*t*max(-ndl,0.);
- float rim=1.-Dk*.35;
- col+=(1.-smoothstep(0.,2.6*U,depth))*(.25+.75*max(ndl,0.)+.3*max(-ndl,0.))*rim;
- col+=pow(t,3.)*.18*(.5+.5*ndl)*rim;
+ col=mix(col,mix(vec3(1.,.985,.95),vec3(.12,.08,.05),Dk),tn);
+ float rim=1.-Dk*.35,ad=abs(ndl);
+ float bev=1.-smoothstep(0.,th*.55,depth),ring=1.-smoothstep(0.,2.4*U,depth),inr=smoothstep(2.4*U,5.5*U,depth)*(1.-smoothstep(5.5*U,9.*U,depth));
+ col+=ring*(.55+.45*max(ndl,0.))*rim;
+ col+=bev*.16*(.6+.4*ad)*rim;
+ col*=1.-inr*.07;
+ col*=1.-.12*t*max(-ndl,0.);
+ col+=pow(t,3.)*.16*(.5+.5*ndl)*rim;
  gl_FragColor=mix(outc,vec4(col,1.),(1.-smoothstep(-1.*U,1.*U,best)));
 }`;
  var cv=document.createElement('canvas');cv.id='lg-gl';cv.setAttribute('aria-hidden','true');
  var gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
  if(!gl)return;
+ var MV=gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)||64;N=Math.max(8,Math.min(32,Math.floor((MV-26)/2)));FS=FS.replace("__N__",N);
  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
  var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return;
  var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
@@ -1401,22 +1514,25 @@ void main(){
  function resize(){dpr=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height)}
  resize();addEventListener('resize',resize);
 
- var SELS='.my-chip,.usr-row,.post-card,.desktop-nav,.inp-row,.bk-btn,.mob-menu-btn,.mob-menu-pop,.pill.sec,.admin-card,.reply-bar,.gif-panel,.card';
- var TINT={'card':.3,'post-card':.3,'usr-row':.22,'admin-card':.25,'desktop-nav':.08,'inp-row':.1,'mob-menu-pop':.2};
+ var SELS='.m-hdr,.c-hdr,.my-chip,.usr-row,.post-card,.desktop-nav,.inp-row,.bk-btn,.mob-menu-btn,.mob-menu-pop,.pill.sec,.admin-card,.reply-bar,.gif-panel,.card,.bbl,.set-item,.set-actions .pill,#setting-overlay .set-close';
+ var TINT={'m-hdr':0,'c-hdr':0,'bbl':0,'set-item':.22,'card':.22,'post-card':.22,'usr-row':.16,'admin-card':.25,'desktop-nav':.08,'inp-row':.1,'mob-menu-pop':.2};
  var list=[],SC=new WeakMap();
  function refresh(){
-  list=[].slice.call(document.querySelectorAll(SELS)).filter(function(el){return !el.closest('.modal-overlay')});
+  list=[].slice.call(document.querySelectorAll(SELS)).filter(function(el){var mo=el.closest('.modal-overlay');return !mo||mo.id==='setting-overlay'});
   list.forEach(function(el){
    if(el._lr===undefined){
     el._lr=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
     el._lt=.1;for(var k in TINT)if(el.classList.contains(k)){el._lt=TINT[k];break}
-    el.classList.add('lgx');
+    el._lk=(el.classList.contains('m-hdr')||el.classList.contains('c-hdr'))?1:0;el._lp=el.classList.contains('bbl')?0:1;el.classList.add(el.classList.contains('bbl')?'lgb':'lgx');
    }
   });
  }
  refresh();setInterval(refresh,1000);
  new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});
  function vis(el){
+  var so=document.getElementById('setting-overlay');
+  if(so.classList.contains('show')!==so.contains(el))return false;
+  if(el.classList.contains('bbl')&&el.classList.contains('recalled'))return false;
   if(el.closest('.scr.off')||el.classList.contains('off'))return false;
   if((el.classList.contains('mob-menu-pop')||el.classList.contains('reply-bar')||el.classList.contains('gif-panel'))&&!el.classList.contains('show'))return false;
   return true;
@@ -1442,18 +1558,22 @@ void main(){
  function frame(now){
   var dt=Math.min(.05,(now-last)/1000||.016);last=now;
   var isD=document.documentElement.getAttribute('data-theme')==='dark';dk+=((isD?1:0)-dk)*Math.min(1,dt*6);
-  uR.fill(0);uP.fill(0);var n=0;
-  for(var i=0;i<list.length&&n<N;i++){
+  uR.fill(0);uP.fill(0);var cand=[];
+  for(var i=0;i<list.length;i++){
    var el=list[i];if(!vis(el))continue;
    var r=el.getBoundingClientRect();
    if(r.width<12||r.height<12||r.bottom<0||r.top>H||r.right<0||r.left>W)continue;
    var sc=SC.get(el);if(sc===undefined){sc=el.closest('.usr-list-wrap,.feed-list,.msgs');SC.set(el,sc||null)}
    var ct=0,cb=H;if(sc){var cr=sc.getBoundingClientRect();ct=cr.top;cb=cr.bottom}
    var k=el.offsetWidth?(r.width/el.offsetWidth+r.height/(el.offsetHeight||r.height))/2:1;
-   var rad=Math.min(el._lr*k,r.width/2,r.height/2);
-   uR[n*4]=r.left*dpr;uR[n*4+1]=r.top*dpr;uR[n*4+2]=r.width*dpr;uR[n*4+3]=r.height*dpr;
-   uP[n*4]=rad*dpr;uP[n*4+1]=el._lt;uP[n*4+2]=ct*dpr;uP[n*4+3]=cb*dpr;n++;
+   cand.push({r:r,rad:Math.min(el._lr*k,r.width/2,r.height/2),t:el._lt+10*(el._lk||0),ct:ct,cb:cb,a:r.width*r.height,p:el._lp});
   }
+  if(cand.length>N){cand.sort(function(x,y){return y.p-x.p});cand.length=N}
+  cand.sort(function(x,y){return y.a-x.a});
+  cand.forEach(function(c,n){
+   uR[n*4]=c.r.left*dpr;uR[n*4+1]=c.r.top*dpr;uR[n*4+2]=c.r.width*dpr;uR[n*4+3]=c.r.height*dpr;
+   uP[n*4]=c.rad*dpr;uP[n*4+1]=c.t;uP[n*4+2]=c.ct*dpr;uP[n*4+3]=c.cb*dpr;
+  });
   gl.uniform2f(Uf.R,cv.width,cv.height);gl.uniform1f(Uf.T,RM.matches?0:now/1000);gl.uniform1f(Uf.Dk,dk);gl.uniform1f(Uf.U,dpr);
   gl.uniform1f(Uf.str,STR*dpr);gl.uniform1f(Uf.thk,THK*dpr);gl.uniform1f(Uf.disp,DISP);gl.uniform1f(Uf.mag,MAG);gl.uniform1f(Uf.pin,PAT_IN);gl.uniform1f(Uf.pout,PAT_OUT);
   gl.uniform4fv(Uf.uR,uR);gl.uniform4fv(Uf.uP,uP);orbs();
