@@ -667,10 +667,10 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
 }
 
 .msgs{
-  flex:1;width:100%;max-width:740px;align-self:center;
+  flex:1;height:100%;width:100%;max-width:740px;align-self:center;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
   overscroll-behavior-y:contain;
-  padding:calc(68px + env(safe-area-inset-top)) 16px 18px;
+  padding:calc(68px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:10px;
 }
 .wlc{text-align:center;padding:28px 16px;color:var(--fg-3);font-size:13px;}
@@ -756,12 +756,16 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
 .sysmsg{text-align:center;font-size:11px;color:var(--fg-3);padding:6px 12px;}
 .sysmsg span{padding:3px 12px;border-radius:999px;background:var(--lg-bg);border:1px solid var(--lg-hairline);}
 
-/* Composer Footer (Flex child — never overlaps or jumps) */
+/* Pure Floating Liquid Glass Composer (zero backing block, messages scroll cleanly underneath) */
 .inp-area{
-  width:100%;max-width:740px;align-self:center;flex-shrink:0;
-  padding:8px 14px calc(14px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;gap:8px;z-index:92;
+  position:absolute;left:0;right:0;
+  bottom:calc(14px + env(safe-area-inset-bottom));
+  padding:0 14px;
+  background:transparent;border:none;box-shadow:none;
+  pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:95;
 }
+.inp-area > *{pointer-events:auto;width:100%;max-width:712px;}
 .reply-bar{
   display:none;align-items:center;justify-content:space-between;
   padding:8px 14px;border-radius:999px;font-size:12px;
