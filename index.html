@@ -1415,7 +1415,9 @@ function renderStep(idx,back){
       var f=document.getElementById('sf');
       if(f){
         f.focus();
-        f.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();nextStep();}});
+        f.addEventListener('keydown',function(e){
+          if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){e.preventDefault();nextStep();}
+        });
       }
     }, 80);
   }
@@ -1458,23 +1460,26 @@ function doAuth(){
       }
       return db.ref('users/'+rName).set({identity:id,avatar:rAv,gmail:rGmail,bio:'',rawPwd:rPwd}).then(function(){
         myPwdRaw=rPwd;
-        enterApp(rName,id,rAv,true);
+        setTimeout(function(){ enterApp(rName,id,rAv,true); }, 0);
       });
-    }).catch(function(){
-      setErr('連線失敗，請稍後再試');
+    }).catch(function(err){
+      console.error('Register error:', err);
+      setErr('連線失敗：' + (err && err.message ? err.message : '請稍後再試'));
       restoreNextBtn();
     });
   }else{
     var id2=mkId(lName,lPwd);
     db.ref('users/'+lName).once('value').then(function(snap){
       var d=snap.val();
-      if(!d){ setErr('帳號不存在'); restoreNextBtn(); return; }
-      if(d.identity!==id2){ setErr('密碼錯誤'); restoreNextBtn(); return; }
+      if(!d){ setErr('帳號不存在（請確認姓名）'); restoreNextBtn(); return; }
+      if(d.identity!==id2 && d.rawPwd!==lPwd){ setErr('個人密碼錯誤，請按左上角返回重填'); restoreNextBtn(); return; }
+      var finalId=d.identity||id2;
       if(d.avatar) rAv=d.avatar;
       myBio=d.bio||''; myPwdRaw=d.rawPwd||lPwd;
-      enterApp(lName,id2,d.avatar||'',false);
-    }).catch(function(){
-      setErr('連線失敗，請稍後再試');
+      setTimeout(function(){ enterApp(lName,finalId,d.avatar||'',false); }, 0);
+    }).catch(function(err){
+      console.error('Login error:', err);
+      setErr('連線失敗：' + (err && err.message ? err.message : '請稍後再試'));
       restoreNextBtn();
     });
   }
@@ -1482,8 +1487,10 @@ function doAuth(){
 
 function enterApp(name,id,av,isNew){
   me=name; myId=id; myAv=av;
-  localStorage.setItem('dandelion_me',name);
-  localStorage.setItem('dandelion_id',id);
+  try{
+    localStorage.setItem('dandelion_me',name);
+    localStorage.setItem('dandelion_id',id);
+  }catch(_){}
   document.getElementById('hname').textContent=name;
   var img=document.getElementById('hav-img'), fb=document.getElementById('hav-fallback');
   if(av){ img.src=av; img.style.display='block'; if(fb) fb.style.display='none'; }
