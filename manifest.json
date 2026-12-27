@@ -1,19 +1,19 @@
 {
   "name": "蒲公英 608",
   "short_name": "蒲公英",
-  "description": "我們的故事，隨風飄揚",
+  "description": "608 極簡液態玻璃聊天空間",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FDFAF2",
-  "theme_color": "#D4A017",
+  "background_color": "#F5F5F7",
+  "theme_color": "#111113",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "favicon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
