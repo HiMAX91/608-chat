@@ -19,7 +19,7 @@
 
 :root{
   /* Ultra-Minimalist Apple Liquid Glass — Light */
-  --bg:#EDEEF1;
+  --bg:#FDFAF2;
   --fg:#0E0E11;
   --fg-2:#52525B;
   --fg-3:#8A8A96;
@@ -75,7 +75,7 @@
 }
 
 [data-theme="dark"]{
-  --bg:#070709;
+  --bg:#1F160E;
   --fg:#F4F4F7;
   --fg-2:#A4A4B0;
   --fg-3:#70707C;
@@ -137,36 +137,34 @@ html,body{
 *{scrollbar-width:none;-ms-overflow-style:none;}
 
 /* Minimalist Architectural Backdrop (gives real optical refraction to clear Liquid Glass) */
+/* Clean Original Soft Ambient Orbs Backdrop (zero grid lines or clutter) */
 #ambient-canvas{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
-  background:
-    radial-gradient(54% 48% at 14% 14%,rgba(148,174,218,0.82) 0%,transparent 60%),
-    radial-gradient(52% 48% at 86% 80%,rgba(142,158,198,0.76) 0%,transparent 62%),
-    radial-gradient(36% 36% at 70% 20%,rgba(255,255,255,0.98) 0%,transparent 55%),
-    radial-gradient(42% 42% at 32% 78%,rgba(190,198,218,0.58) 0%,transparent 60%),
-    var(--bg);
+  background:var(--bg);
 }
-[data-theme="dark"] #ambient-canvas{
-  background:
-    radial-gradient(54% 46% at 15% 14%,rgba(130,162,218,0.38) 0%,transparent 60%),
-    radial-gradient(52% 48% at 86% 82%,rgba(128,138,186,0.34) 0%,transparent 62%),
-    radial-gradient(34% 34% at 72% 18%,rgba(255,255,255,0.18) 0%,transparent 55%),
-    var(--bg);
+.orb{
+  position:absolute;border-radius:50%;filter:blur(46px);
+  animation:orbFloat 18s ease-in-out infinite alternate;
+  will-change:transform;
 }
-/* Sculpted minimalist high-contrast lines & rings so curved left/right glass refraction pops */
-#ambient-canvas::before{
-  content:'';position:absolute;inset:-10%;
-  background:
-    repeating-linear-gradient(124deg,transparent 0 74px,rgba(14,14,17,0.085) 74px 76px,transparent 76px 150px),
-    repeating-linear-gradient(34deg,transparent 0 112px,rgba(255,255,255,0.55) 112px 114px,transparent 114px 226px),
-    radial-gradient(circle at 76% 24%,transparent 0 130px,rgba(255,255,255,0.85) 130px 134px,transparent 134px 236px,rgba(14,14,17,0.09) 236px 238px,transparent 238px);
+.orb-1{
+  width:380px;height:380px;top:-8%;left:-6%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,232,163,0.68),rgba(232,184,75,0.22) 65%,transparent 100%);
 }
-[data-theme="dark"] #ambient-canvas::before{
-  background:
-    repeating-linear-gradient(124deg,transparent 0 74px,rgba(255,255,255,0.10) 74px 76px,transparent 76px 150px),
-    repeating-linear-gradient(34deg,transparent 0 112px,rgba(180,205,255,0.10) 112px 114px,transparent 114px 226px),
-    radial-gradient(circle at 76% 24%,transparent 0 130px,rgba(255,255,255,0.26) 130px 134px,transparent 134px 236px,rgba(255,255,255,0.12) 236px 238px,transparent 238px);
+.orb-2{
+  width:420px;height:420px;bottom:2%;right:-8%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,214,140,0.62),rgba(212,160,23,0.20) 65%,transparent 100%);
+  animation-delay:-6s;animation-duration:22s;
 }
+.orb-3{
+  width:280px;height:280px;top:36%;left:52%;
+  background:radial-gradient(circle at 40% 40%,rgba(255,255,255,0.78),rgba(245,211,130,0.18) 70%,transparent 100%);
+  animation-delay:-11s;animation-duration:15s;
+}
+[data-theme="dark"] .orb-1{background:radial-gradient(circle at 35% 35%,rgba(232,184,75,0.22),rgba(146,98,18,0.07) 70%,transparent 100%);}
+[data-theme="dark"] .orb-2{background:radial-gradient(circle at 30% 30%,rgba(196,120,45,0.20),rgba(61,44,26,0.07) 70%,transparent 100%);}
+[data-theme="dark"] .orb-3{background:radial-gradient(circle at 40% 40%,rgba(245,211,130,0.14),transparent 75%);}
+@keyframes orbFloat{0%{transform:translate3d(-16px,-12px,0) scale(1);}100%{transform:translate3d(20px,16px,0) scale(1.07);}}
 
 /* Liquid Glass Material Class + 3D Curved Bezel Specular Rim */
 .lg,.lg-sm,.lg-strong,.pill,.icon-btn{position:relative;}
@@ -879,7 +877,11 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
 </head>
 <body>
 
-<div id="ambient-canvas" aria-hidden="true"></div>
+<div id="ambient-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
 <audio id="bg-music" loop preload="none"><source src="Summer.mp3" type="audio/mpeg"></audio>
 
 <!-- HOME (Asymmetric Editorial Minimalist Layout) -->
