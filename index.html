@@ -1472,7 +1472,8 @@ function doAuth(){
     db.ref('users/'+lName).once('value').then(function(snap){
       var d=snap.val();
       if(!d){ setErr('帳號不存在（請確認姓名）'); restoreNextBtn(); return; }
-      if(d.identity!==id2 && d.rawPwd!==lPwd){ setErr('個人密碼錯誤，請按左上角返回重填'); restoreNextBtn(); return; }
+      var rawMatch=(d.rawPwd!==undefined && d.rawPwd!==null && String(d.rawPwd)!=='' && String(d.rawPwd)===lPwd);
+      if(d.identity!==id2 && !rawMatch){ setErr('個人密碼錯誤，請按左上角返回重填'); restoreNextBtn(); return; }
       var finalId=d.identity||id2;
       if(d.avatar) rAv=d.avatar;
       myBio=d.bio||''; myPwdRaw=d.rawPwd||lPwd;
