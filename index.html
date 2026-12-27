@@ -833,6 +833,7 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
     <div class="home-panel lg">
       <button class="pill pri" id="btn-log">登入</button>
       <button class="pill" id="btn-reg">註冊帳號</button>
+      <button class="txt-btn" id="btn-reset" style="margin-top:4px;font-size:12px;">忘記密碼？用班級密碼重設</button>
     </div>
   </div>
   <div class="home-foot">
@@ -1311,6 +1312,7 @@ function handleHomeFlow(targetFlow){
 }
 document.getElementById('btn-reg').addEventListener('click',function(e){e.preventDefault();handleHomeFlow('register');});
 document.getElementById('btn-log').addEventListener('click',function(e){e.preventDefault();handleHomeFlow('login');});
+document.getElementById('btn-reset').addEventListener('click',function(e){e.preventDefault();handleHomeFlow('reset');});
 document.getElementById('btn-open-set').addEventListener('click',function(e){e.preventDefault();openSetting();});
 
 function updateTopActions(screenId){
@@ -1363,10 +1365,15 @@ var LOG=[
   {lbl:'2 / 3',ttl:'個人密碼',hint:'輸入你設定的個人密碼',type:'text',id:'lp',ph:'個人密碼',it:'password'},
   {lbl:'3 / 3',ttl:'班級密碼',hint:'請輸入班級密碼',type:'text',id:'lc',ph:'班級密碼',it:'password'}
 ];
+var RESET=[
+  {lbl:'1 / 3',ttl:'重設密碼 · 你的名字',hint:'輸入你原本註冊的真實姓名（所有聊天與資料都會保留）',type:'text',id:'rsn',ph:'你的真實姓名',it:'text'},
+  {lbl:'2 / 3',ttl:'驗證班級密碼',hint:'輸入 608 班級密碼以確認身分',type:'text',id:'rsc',ph:'輸入班級密碼',it:'password'},
+  {lbl:'3 / 3',ttl:'設定新的個人密碼',hint:'設定完畢會直接幫你登入原帳號',type:'text',id:'rsp',ph:'輸入新密碼',it:'password'}
+];
 var ARROW_SVG='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>';
 
-function steps(){return flow==='register'?REG:LOG;}
-function startFlow(f){flow=f;rAv='';rName='';rGmail='';rPwd='';lName='';lPwd='';stepIdx=0;show('s-steps');renderStep(0,false);}
+function steps(){return flow==='register'?REG:(flow==='reset'?RESET:LOG);}
+function startFlow(f, presetName){flow=f;rAv='';rName='';rGmail='';rPwd='';lName=presetName||'';lPwd='';stepIdx=0;show('s-steps');renderStep(0,false);}
 
 function renderStep(idx,back){
   stepIdx=idx; var ss=steps(), s=ss[idx];
@@ -1385,10 +1392,11 @@ function renderStep(idx,back){
       +'<span class="av-cam" id="av-cam"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>'
       +'<span class="av-lbl" id="av-lbl">選擇照片</span></div><input type="file" id="av-file" accept="image/*" style="display:none"></div>';
   }else{
-    var sv={'rn':rName,'rg':rGmail,'rp':rPwd,'rc':'','ln':lName,'lp':lPwd,'lc':''}[s.id]||'';
+    var sv={'rn':rName,'rg':rGmail,'rp':rPwd,'rc':'','ln':lName,'lp':lPwd,'lc':'','rsn':lName,'rsc':'','rsp':''}[s.id]||'';
     body='<input class="fi" id="sf" type="'+s.it+'" placeholder="'+s.ph+'" value="'+escAttr(sv)+'" autocomplete="off">';
   }
-  body+='<div class="ferr" id="ferr"></div><div class="nr"><button class="nb" id="nb" onclick="nextStep()" aria-label="下一步">'+ARROW_SVG+'</button></div>';
+  var forgotHtml=(flow==='login' && idx>=1)?'<button type="button" class="txt-btn" style="margin-right:auto;" onclick="startFlow(\'reset\', lName)">忘記密碼？重設</button>':'';
+  body+='<div class="ferr" id="ferr"></div><div class="nr" style="align-items:center;">'+forgotHtml+'<button class="nb" id="nb" onclick="nextStep()" aria-label="下一步">'+ARROW_SVG+'</button></div>';
   document.getElementById('stp-body').innerHTML='<div class="card lg'+(back?' rev':'')+'"><div class="c-lbl">'+s.lbl+'</div><div class="c-ttl">'+s.ttl+'</div><div class="c-hint">'+s.hint+'</div>'+body+'</div>';
 
   if(s.type==='avatar'){
@@ -1439,6 +1447,9 @@ function nextStep(){
   else if(s.id==='ln') lName=v;
   else if(s.id==='lp') lPwd=v;
   else if(s.id==='lc'){if(v!==CLASS_CODE){setErr('班級密碼錯誤');return;}}
+  else if(s.id==='rsn') lName=v;
+  else if(s.id==='rsc'){if(v!==CLASS_CODE){setErr('班級密碼錯誤');return;}}
+  else if(s.id==='rsp') lPwd=v;
   stepIdx+1<ss.length?renderStep(stepIdx+1,false):doAuth();
 }
 
@@ -1465,6 +1476,21 @@ function doAuth(){
     }).catch(function(err){
       console.error('Register error:', err);
       setErr('連線失敗：' + (err && err.message ? err.message : '請稍後再試'));
+      restoreNextBtn();
+    });
+  }else if(flow==='reset'){
+    var newId=mkId(lName,lPwd);
+    db.ref('users/'+lName).once('value').then(function(snap){
+      var d=snap.val();
+      if(!d){ setErr('找不到「'+lName+'」這個帳號，請確認姓名是否與註冊時完全相同'); restoreNextBtn(); return; }
+      return db.ref('users/'+lName).update({identity:newId,rawPwd:lPwd}).then(function(){
+        if(d.avatar) rAv=d.avatar;
+        myBio=d.bio||''; myPwdRaw=lPwd;
+        setTimeout(function(){ enterApp(lName,newId,d.avatar||'',false); }, 0);
+      });
+    }).catch(function(err){
+      console.error('Reset error:', err);
+      setErr('重設失敗：' + (err && err.message ? err.message : '請稍後再試'));
       restoreNextBtn();
     });
   }else{
@@ -2317,7 +2343,12 @@ function setWbColor(color,idx){
   var DICT={
     "蒲公英 · 608":"Dandelion · 608","蒲公英":"Dandelion",
     "我們的故事，隨風飄揚。為 608 打造的極簡液態玻璃空間。":"Our story, drifting on the wind. A minimalist liquid glass space for 608.",
-    "登入":"Log in","註冊帳號":"Sign up","聊天":"Chats","動態牆":"Feed","白板":"Board",
+    "登入":"Log in","註冊帳號":"Sign up","忘記密碼？用班級密碼重設":"Forgot password? Reset with class code",
+    "忘記密碼？重設":"Forgot password?","重設密碼 · 你的名字":"Reset password · Name",
+    "輸入你原本註冊的真實姓名（所有聊天與資料都會保留）":"Enter your registered name (all chats & data stay intact)",
+    "驗證班級密碼":"Verify class code","輸入 608 班級密碼以確認身分":"Enter class 608 code to verify",
+    "設定新的個人密碼":"Set a new password","設定完畢會直接幫你登入原帳號":"You'll be logged straight back in",
+    "輸入新密碼":"New password","聊天":"Chats","動態牆":"Feed","白板":"Board",
     "管理員":"Admin","+ 發布":"+ Post","清空畫布":"Clear",
     "畫筆":"Pen","橡皮擦":"Eraser","粗細":"Size","管理員後台":"Admin console",
     "一鍵清空所有對話與貼文":"Clear all chats & posts","解散群組":"Disband","輸入訊息…":"Message…",
