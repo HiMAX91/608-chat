@@ -19,7 +19,7 @@
 
 :root{
   /* Ultra-Minimalist Apple Liquid Glass — Light */
-  --bg:#EDEEF1;
+  --bg:#ECEEF2;
   --fg:#0E0E11;
   --fg-2:#52525B;
   --fg-3:#8A8A96;
@@ -29,25 +29,35 @@
   --danger-bg:rgba(217,48,37,0.09);
   --danger-bd:rgba(217,48,37,0.28);
 
-  /* True Apple Liquid Glass: Crystal-clear center, optical specular rim, NOT milky frosted glass */
-  --lg-bg:rgba(255,255,255,0.18);
-  --lg-bg-strong:rgba(255,255,255,0.28);
-  --lg-bg-hover:rgba(255,255,255,0.34);
-  --lg-border:1px solid rgba(255,255,255,0.78);
-  --lg-hairline:rgba(14,14,17,0.09);
-  --lg-blur:blur(3.5px) saturate(210%) contrast(1.04) brightness(1.04);
+  /* True Apple Liquid Glass: Crystal-clear center, 3D convex curved bezel, RGB dispersion */
+  --lg-bg:rgba(255,255,255,0.10);
+  --lg-bg-strong:rgba(255,255,255,0.18);
+  --lg-bg-hover:rgba(255,255,255,0.24);
+  --lg-sheen:
+    radial-gradient(120% 80% at 50% -15%,rgba(255,255,255,0.72) 0%,rgba(255,255,255,0.12) 42%,transparent 65%),
+    radial-gradient(90% 60% at 50% 118%,rgba(255,255,255,0.48) 0%,transparent 60%),
+    linear-gradient(135deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.02) 38%,rgba(255,255,255,0.02) 64%,rgba(255,255,255,0.38) 100%);
+  --lg-border:1px solid rgba(255,255,255,0.72);
+  --lg-hairline:rgba(14,14,17,0.10);
+  --lg-blur:blur(1.2px) saturate(245%) contrast(1.08) brightness(1.06);
   --lg-shadow:
-    0 14px 34px -12px rgba(14,14,20,0.18),
-    0 2px 8px -2px rgba(14,14,20,0.08),
-    inset 0 1.5px 0 rgba(255,255,255,0.96),
-    inset 0 -1.5px 2px rgba(255,255,255,0.42),
-    inset 0 0 16px rgba(255,255,255,0.20);
+    0 20px 44px -14px rgba(14,14,24,0.26),
+    0 4px 12px -2px rgba(14,14,24,0.12),
+    inset 0 2.5px 2px rgba(255,255,255,0.98),
+    inset 0 -3px 5px rgba(14,14,24,0.10),
+    inset 0 -1.5px 2px rgba(255,255,255,0.72),
+    inset 3px 0 4px rgba(255,255,255,0.78),
+    inset -3px 0 4px rgba(255,255,255,0.68),
+    inset 0 0 26px rgba(255,255,255,0.24);
   --lg-shadow-sm:
-    0 8px 22px -8px rgba(14,14,20,0.14),
-    0 1px 4px rgba(14,14,20,0.06),
-    inset 0 1px 0 rgba(255,255,255,0.94),
-    inset 0 -1px 1px rgba(255,255,255,0.35),
-    inset 0 0 12px rgba(255,255,255,0.16);
+    0 12px 30px -10px rgba(14,14,24,0.22),
+    0 2px 8px -2px rgba(14,14,24,0.10),
+    inset 0 2px 1.5px rgba(255,255,255,0.98),
+    inset 0 -2.5px 4px rgba(14,14,24,0.09),
+    inset 0 -1px 1.5px rgba(255,255,255,0.68),
+    inset 2.5px 0 3px rgba(255,255,255,0.75),
+    inset -2.5px 0 3px rgba(255,255,255,0.65),
+    inset 0 0 18px rgba(255,255,255,0.20);
 
   /* Chat Bubbles (Clear Liquid Glass) */
   --bbl-self-bg:rgba(14,14,17,0.80);
@@ -65,7 +75,7 @@
 }
 
 [data-theme="dark"]{
-  --bg:#070709;
+  --bg:#09090B;
   --fg:#F4F4F7;
   --fg-2:#A4A4B0;
   --fg-3:#70707C;
@@ -75,23 +85,32 @@
   --danger-bg:rgba(255,107,99,0.14);
   --danger-bd:rgba(255,107,99,0.32);
 
-  --lg-bg:rgba(255,255,255,0.07);
-  --lg-bg-strong:rgba(255,255,255,0.12);
-  --lg-bg-hover:rgba(255,255,255,0.15);
-  --lg-border:1px solid rgba(255,255,255,0.26);
-  --lg-hairline:rgba(255,255,255,0.10);
-  --lg-blur:blur(4px) saturate(195%) contrast(1.06) brightness(1.05);
+  --lg-bg:rgba(255,255,255,0.04);
+  --lg-bg-strong:rgba(255,255,255,0.09);
+  --lg-bg-hover:rgba(255,255,255,0.13);
+  --lg-sheen:
+    radial-gradient(120% 80% at 50% -15%,rgba(255,255,255,0.34) 0%,rgba(255,255,255,0.05) 45%,transparent 65%),
+    radial-gradient(90% 60% at 50% 118%,rgba(255,255,255,0.18) 0%,transparent 60%),
+    linear-gradient(135deg,rgba(255,255,255,0.24) 0%,rgba(255,255,255,0.01) 38%,rgba(255,255,255,0.01) 66%,rgba(255,255,255,0.18) 100%);
+  --lg-border:1px solid rgba(255,255,255,0.34);
+  --lg-hairline:rgba(255,255,255,0.12);
+  --lg-blur:blur(1.5px) saturate(235%) contrast(1.10) brightness(1.08);
   --lg-shadow:
-    0 18px 40px -12px rgba(0,0,0,0.72),
-    0 3px 10px -2px rgba(0,0,0,0.48),
-    inset 0 1px 0 rgba(255,255,255,0.42),
-    inset 0 -1px 1px rgba(255,255,255,0.14),
-    inset 0 0 16px rgba(255,255,255,0.06);
+    0 22px 48px -12px rgba(0,0,0,0.82),
+    0 4px 14px -2px rgba(0,0,0,0.56),
+    inset 0 2px 1.5px rgba(255,255,255,0.64),
+    inset 0 -2px 4px rgba(0,0,0,0.55),
+    inset 0 -1px 1.5px rgba(255,255,255,0.26),
+    inset 2.5px 0 3px rgba(255,255,255,0.42),
+    inset -2.5px 0 3px rgba(255,255,255,0.32),
+    inset 0 0 24px rgba(255,255,255,0.10);
   --lg-shadow-sm:
-    0 10px 26px -8px rgba(0,0,0,0.60),
-    inset 0 1px 0 rgba(255,255,255,0.34),
-    inset 0 -1px 1px rgba(255,255,255,0.10),
-    inset 0 0 10px rgba(255,255,255,0.05);
+    0 14px 32px -8px rgba(0,0,0,0.72),
+    inset 0 1.5px 1px rgba(255,255,255,0.56),
+    inset 0 -1.5px 3px rgba(0,0,0,0.48),
+    inset 2px 0 2.5px rgba(255,255,255,0.38),
+    inset -2px 0 2.5px rgba(255,255,255,0.28),
+    inset 0 0 16px rgba(255,255,255,0.08);
 
   --bbl-self-bg:rgba(244,244,247,0.88);
   --bbl-self-fg:#070709;
@@ -118,56 +137,90 @@ html,body{
 *{scrollbar-width:none;-ms-overflow-style:none;}
 
 /* Minimalist Architectural Backdrop (gives real optical refraction to clear Liquid Glass) */
+/* Clean Ultra-Minimalist Monochrome Soft Orbs Backdrop */
 #ambient-canvas{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
-  background:
-    radial-gradient(62% 54% at 14% 12%,rgba(196,208,228,0.62) 0%,transparent 65%),
-    radial-gradient(58% 52% at 88% 82%,rgba(182,190,210,0.56) 0%,transparent 66%),
-    radial-gradient(40% 38% at 72% 18%,rgba(255,255,255,0.88) 0%,transparent 62%),
-    var(--bg);
+  background:var(--bg);
 }
-[data-theme="dark"] #ambient-canvas{
-  background:
-    radial-gradient(60% 50% at 15% 14%,rgba(120,136,168,0.24) 0%,transparent 65%),
-    radial-gradient(56% 52% at 86% 84%,rgba(110,116,140,0.20) 0%,transparent 65%),
-    radial-gradient(36% 36% at 74% 16%,rgba(255,255,255,0.08) 0%,transparent 60%),
-    var(--bg);
+.orb{
+  position:absolute;border-radius:50%;filter:blur(72px);
+  opacity:.88;
+  animation:orbFloat 22s ease-in-out infinite alternate;
+  will-change:transform;
 }
-/* Crisp hairline architectural arcs & diagonal light bands for Liquid Glass edge refraction */
-#ambient-canvas::before{
-  content:'';position:absolute;inset:-10%;
-  background:
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(14,14,17,0.032) 118px 119px,transparent 119px 238px),
-    radial-gradient(circle at 78% 24%,transparent 0 160px,rgba(255,255,255,0.55) 160px 162px,transparent 162px 280px,rgba(14,14,17,0.04) 280px 281px,transparent 281px);
+.orb-1{
+  width:56vw;height:56vw;max-width:600px;max-height:600px;
+  top:-16%;left:-10%;
+  background:radial-gradient(circle,rgba(165,184,214,0.62) 0%,rgba(203,213,225,0.24) 55%,transparent 75%);
 }
-[data-theme="dark"] #ambient-canvas::before{
-  background:
-    repeating-linear-gradient(128deg,transparent 0 118px,rgba(255,255,255,0.038) 118px 119px,transparent 119px 238px),
-    radial-gradient(circle at 78% 24%,transparent 0 160px,rgba(255,255,255,0.12) 160px 162px,transparent 162px 280px,rgba(255,255,255,0.05) 280px 281px,transparent 281px);
+.orb-2{
+  width:58vw;height:58vw;max-width:640px;max-height:640px;
+  bottom:-18%;right:-12%;
+  background:radial-gradient(circle,rgba(186,192,208,0.58) 0%,rgba(218,222,232,0.22) 55%,transparent 75%);
+  animation-delay:-9s;animation-duration:28s;
 }
+.orb-3{
+  width:38vw;height:38vw;max-width:420px;max-height:420px;
+  top:34%;left:48%;
+  background:radial-gradient(circle,rgba(255,255,255,0.92) 0%,rgba(198,210,228,0.24) 58%,transparent 78%);
+  animation-delay:-15s;animation-duration:20s;
+}
+[data-theme="dark"] .orb-1{background:radial-gradient(circle,rgba(148,163,184,0.20) 0%,rgba(71,85,105,0.07) 55%,transparent 75%);}
+[data-theme="dark"] .orb-2{background:radial-gradient(circle,rgba(161,161,170,0.18) 0%,rgba(63,63,70,0.06) 55%,transparent 75%);}
+[data-theme="dark"] .orb-3{background:radial-gradient(circle,rgba(255,255,255,0.10) 0%,transparent 70%);}
+@keyframes orbFloat{0%{transform:translate3d(-18px,-12px,0) scale(1);}100%{transform:translate3d(22px,18px,0) scale(1.06);}}
 
-/* Liquid Glass Material Class (paired with SVG SDF rim refraction) */
+/* Liquid Glass Material Class + 3D Curved Bezel Specular Rim */
+.lg,.lg-sm,.lg-strong,.pill,.icon-btn{position:relative;}
 .lg{
-  background:var(--lg-bg);
+  background:var(--lg-sheen),var(--lg-bg);
   backdrop-filter:var(--lg-blur);
   -webkit-backdrop-filter:var(--lg-blur);
   border:var(--lg-border);
   box-shadow:var(--lg-shadow);
 }
 .lg-sm{
-  background:var(--lg-bg);
+  background:var(--lg-sheen),var(--lg-bg);
   backdrop-filter:var(--lg-blur);
   -webkit-backdrop-filter:var(--lg-blur);
   border:var(--lg-border);
   box-shadow:var(--lg-shadow-sm);
 }
 .lg-strong{
-  background:var(--lg-bg-strong);
-  backdrop-filter:blur(8px) saturate(210%) contrast(1.04) brightness(1.04);
-  -webkit-backdrop-filter:blur(8px) saturate(210%) contrast(1.04) brightness(1.04);
+  background:var(--lg-sheen),var(--lg-bg-strong);
+  backdrop-filter:blur(4px) saturate(235%) contrast(1.08) brightness(1.06);
+  -webkit-backdrop-filter:blur(4px) saturate(235%) contrast(1.08) brightness(1.06);
   border:var(--lg-border);
   box-shadow:var(--lg-shadow);
 }
+/* Prismatic 3D Curved Edge Rim (lights up Left, Right, Top-Left & Bottom-Right bevels on ALL browsers) */
+.lg::after,.lg-sm::after,.pill::after,.icon-btn::after{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.8px;pointer-events:none;z-index:2;
+  background:conic-gradient(from 215deg at 50% 50%,
+    rgba(255,255,255,0.98) 0deg,
+    rgba(255,255,255,0.18) 55deg,
+    rgba(190,220,255,0.75) 100deg,
+    rgba(255,255,255,0.95) 145deg,
+    rgba(255,255,255,0.14) 215deg,
+    rgba(255,220,235,0.62) 275deg,
+    rgba(255,255,255,0.98) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+[data-theme="dark"] .lg::after,[data-theme="dark"] .lg-sm::after,[data-theme="dark"] .pill::after,[data-theme="dark"] .icon-btn::after{
+  opacity:.72;
+}
+/* Interactive pointer specular glow on buttons/pills */
+.pill::before,.icon-btn::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(90px 56px at var(--mx,50%) var(--my,20%),rgba(255,255,255,0.62) 0%,rgba(255,255,255,0.12) 45%,transparent 75%);
+  opacity:var(--mo,0.35);transition:opacity .25s ease;
+}
+[data-theme="dark"] .pill::before,[data-theme="dark"] .icon-btn::before{
+  background:radial-gradient(90px 56px at var(--mx,50%) var(--my,20%),rgba(255,255,255,0.32) 0%,rgba(255,255,255,0.06) 45%,transparent 75%);
+}
+.pill:hover::before,.icon-btn:hover::before{opacity:0.95;}
 
 /* Screens */
 .scr{
@@ -182,49 +235,66 @@ html,body{
   transform:translate3d(0,8px,0) scale(0.988)!important;
 }
 
-/* Crisp press on interactive buttons ONLY — never shifts scrollable cards */
+/* Crisp tactile liquid press on interactive buttons ONLY — never shifts scrollable cards */
 button,.my-chip,.icon-btn,.dock-tab{
-  transition:transform .22s var(--ease-spring),background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease,color .2s ease;
+  transition:transform .34s cubic-bezier(0.34,1.56,0.64,1),background .22s ease,border-color .22s ease,box-shadow .22s ease,opacity .2s ease,color .2s ease;
 }
-button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.95);}
+button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.92,0.95);}
 
 .pill{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:13px 28px;border-radius:999px;
   font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;
-  cursor:pointer;border:var(--lg-border);user-select:none;
-  background:var(--lg-bg-strong);color:var(--fg);
+  cursor:pointer;border:var(--lg-border);user-select:none;overflow:hidden;
+  background:var(--lg-sheen),var(--lg-bg);color:var(--fg);
   backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
-  box-shadow:var(--lg-shadow-sm);
+  box-shadow:var(--lg-shadow);
 }
-.pill:hover{background:var(--lg-bg-hover);transform:translateY(-1px);}
+.pill:hover{background:var(--lg-sheen),var(--lg-bg-hover);transform:translateY(-2px) scale(1.02);}
+/* Translucent Smoked-Crystal Primary Liquid Glass Button (NOT flat opaque black!) */
 .pill.pri{
-  background:rgba(14,14,17,0.82);color:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.28);
-  box-shadow:0 12px 28px -8px rgba(14,14,20,0.34),inset 0 1px 0 rgba(255,255,255,0.34);
+  background:
+    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.48) 0%,rgba(255,255,255,0.06) 48%,transparent 70%),
+    linear-gradient(160deg,rgba(24,24,32,0.52) 0%,rgba(14,14,20,0.66) 100%);
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,0.52);
+  box-shadow:
+    0 16px 36px -10px rgba(14,14,24,0.42),
+    inset 0 2px 1.5px rgba(255,255,255,0.65),
+    inset 0 -2px 4px rgba(0,0,0,0.35),
+    inset 3px 0 4px rgba(255,255,255,0.35),
+    inset -3px 0 4px rgba(255,255,255,0.28);
 }
 [data-theme="dark"] .pill.pri{
-  background:rgba(244,244,247,0.88);color:#070709;
-  border:1px solid rgba(255,255,255,0.75);
-  box-shadow:0 12px 28px -8px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.95);
+  background:
+    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.65) 0%,rgba(255,255,255,0.16) 50%,transparent 75%),
+    linear-gradient(160deg,rgba(255,255,255,0.28) 0%,rgba(220,228,245,0.18) 100%);
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,0.68);
+  box-shadow:
+    0 16px 36px -10px rgba(0,0,0,0.65),
+    inset 0 2px 1.5px rgba(255,255,255,0.88),
+    inset 0 -2px 3px rgba(255,255,255,0.24),
+    inset 3px 0 4px rgba(255,255,255,0.42),
+    inset -3px 0 4px rgba(255,255,255,0.36);
 }
-.pill.pri:hover{opacity:.93;}
+.pill.pri:hover{transform:translateY(-2px) scale(1.02);}
 .pill.danger{
-  color:var(--danger);background:var(--danger-bg);
+  color:var(--danger);background:var(--lg-sheen),var(--danger-bg);
   border:1px solid var(--danger-bd);box-shadow:var(--lg-shadow-sm);
 }
 .pill.sm{padding:8px 16px;font-size:13px;}
 .pill:disabled{opacity:.42;cursor:not-allowed;transform:none!important;}
 
 .icon-btn{
-  width:40px;height:40px;border-radius:50%;
+  width:42px;height:42px;border-radius:50%;overflow:hidden;
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--lg-bg);color:var(--fg);
+  background:var(--lg-sheen),var(--lg-bg);color:var(--fg);
   backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
   border:var(--lg-border);box-shadow:var(--lg-shadow-sm);
   cursor:pointer;flex-shrink:0;
 }
-.icon-btn:hover{background:var(--lg-bg-hover);}
+.icon-btn:hover{background:var(--lg-sheen),var(--lg-bg-hover);transform:scale(1.06);}
 .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ================= BOLD ASYMMETRIC HOME SCREEN ================= */
@@ -811,7 +881,11 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
 </head>
 <body>
 
-<div id="ambient-canvas" aria-hidden="true"></div>
+<div id="ambient-canvas" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
 <audio id="bg-music" loop preload="none"><source src="Summer.mp3" type="audio/mpeg"></audio>
 
 <!-- HOME (Asymmetric Editorial Minimalist Layout) -->
@@ -1143,10 +1217,17 @@ function initialChar(name){
 
 try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);}
 
-/* ================= APPLE LIQUID GLASS SDF RIM REFRACTION ENGINE =================
-   Uses per-element SVG feDisplacementMap (same optical bezel refraction from your original
-   Liquid Glass UI) directly on DOM elements so scrolling stays 100% locked with ZERO drift! */
+/* ================= APPLE LIQUID GLASS 3D CONVEX + RGB CHROMATIC DISPERSION ENGINE ================= */
 (function initAppleLiquidGlassRefraction(){
+  /* Interactive liquid specular light tracking on buttons/pills */
+  document.addEventListener('pointermove',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('.pill,.icon-btn'):null;
+    if(!el) return;
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',((e.clientX-r.left)/Math.max(1,r.width)*100).toFixed(1)+'%');
+    el.style.setProperty('--my',((e.clientY-r.top)/Math.max(1,r.height)*100).toFixed(1)+'%');
+  },{passive:true});
+
   if(!window.CSS || !CSS.supports('backdrop-filter','url(#a) blur(1px)') || !window.ResizeObserver) return;
   var NS='http://www.w3.org/2000/svg';
   var svg=document.createElementNS(NS,'svg');
@@ -1156,11 +1237,13 @@ try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);
 
   var LENS_SEL='.lg,.lg-sm,.pill,.icon-btn,.usr-row,.grp-hero,.cg-chip,.cg-add-btn,.post-card,.inp-row,.bbl,.admin-card,.card';
 
-  function buildLensMap(w,h,rad,rimWidth){
-    var q=0.5, cw=Math.max(4,Math.round(w*q)), ch=Math.max(4,Math.round(h*q));
+  /* Full 3D convex bezel SDF map with strong left/right curved-cap refraction (sin profile) */
+  function buildLensMap(w,h,rad,rimX,rimY){
+    var q=0.5, cw=Math.max(6,Math.round(w*q)), ch=Math.max(6,Math.round(h*q));
     var c=document.createElement('canvas'); c.width=cw; c.height=ch;
     var ctx=c.getContext('2d'), im=ctx.createImageData(cw,ch), d=im.data;
-    var hw=cw/2, hh=ch/2, R=Math.min(rad*q,hw,hh), b=Math.max(2.5,rimWidth*q);
+    var hw=cw/2, hh=ch/2, R=Math.min(rad*q,hw,hh);
+    var bx=Math.max(4,rimX*q), by=Math.max(3,rimY*q);
     for(var j=0;j<ch;j++){
       for(var i=0;i<cw;i++){
         var dx=i+0.5-hw, dy=j+0.5-hh;
@@ -1171,11 +1254,17 @@ try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);
         if(L>0){ nx=ox/L*sx; ny=oy/L*sy; }
         else if(qx>qy){ nx=sx; ny=0; }
         else{ nx=0; ny=sy; }
-        var t=Math.max(0,1+sd/b);
-        var m=t*t;
+        /* Directional rim depth so left/right curved sides bend strongly just like top/bottom */
+        var bEff=Math.hypot(nx*bx, ny*by) || by;
+        var t=Math.max(0,Math.min(1,1+sd/bEff));
+        /* Convex dome curve: sin(t * PI/2)^1.35 gives thick, unmistakable curved glass edge */
+        var m=Math.pow(Math.sin(t*Math.PI*0.5),1.35);
+        /* Boost horizontal refraction slightly on rounded left/right caps */
+        var rx=nx*m*(1+0.35*Math.abs(nx));
+        var ry=ny*m;
         var k=(j*cw+i)*4;
-        d[k]   = Math.round(128 - nx*m*127);
-        d[k+1] = Math.round(128 - ny*m*127);
+        d[k]   = Math.max(0,Math.min(255,Math.round(128 - rx*127)));
+        d[k+1] = Math.max(0,Math.min(255,Math.round(128 - ry*127)));
         d[k+2] = 128;
         d[k+3] = 255;
       }
@@ -1185,17 +1274,17 @@ try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);
   }
 
   function applyLens(el){
-    if(el.classList.contains('recalled') || el.classList.contains('dock') || el.classList.contains('wb-stage')) return;
+    if(el.classList.contains('recalled') || el.classList.contains('wb-stage')) return;
     var w=Math.round(el.offsetWidth), h=Math.round(el.offsetHeight);
     if(w<20 || h<20 || w>1100 || h>900) return;
-    /* Avoid nested double-displacement ghosting */
     if(el.parentElement && el.parentElement.closest && el.parentElement.closest('[data-lg-lens="1"]')){
       return;
     }
     var r=Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2));
-    var rim=Math.min(18,Math.min(w,h)*0.32);
-    var scale=Math.min(20,Math.min(w,h)*0.30);
-    var id='lgR_'+w+'x'+h+'r'+r;
+    var rimY=Math.min(28,h*0.46);
+    var rimX=Math.min(44,Math.max(rimY*1.45,w*0.24));
+    var baseScale=Math.min(54,Math.max(24,Math.min(w,h)*0.68));
+    var id='lgC_'+w+'x'+h+'r'+r;
     if(!svg.querySelector('#'+id)){
       var f=document.createElementNS(NS,'filter');
       f.id=id;
@@ -1203,14 +1292,22 @@ try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);
       f.setAttribute('filterUnits','userSpaceOnUse');
       f.setAttribute('x','0'); f.setAttribute('y','0');
       f.setAttribute('width',String(w)); f.setAttribute('height',String(h));
+      var sR=(baseScale*1.12).toFixed(1), sG=baseScale.toFixed(1), sB=(baseScale*0.88).toFixed(1);
       f.innerHTML=
         '<feImage result="m" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/>'+
-        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+scale.toFixed(1)+'" xChannelSelector="R" yChannelSelector="G"/>';
-      f.firstChild.setAttribute('href',buildLensMap(w,h,r,rim));
+        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sR+'" xChannelSelector="R" yChannelSelector="G" result="rD"/>'+
+        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sG+'" xChannelSelector="R" yChannelSelector="G" result="gD"/>'+
+        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sB+'" xChannelSelector="R" yChannelSelector="G" result="bD"/>'+
+        '<feColorMatrix in="rD" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rC"/>'+
+        '<feColorMatrix in="gD" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gC"/>'+
+        '<feColorMatrix in="bD" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bC"/>'+
+        '<feBlend in="rC" in2="gC" mode="screen" result="rg"/>'+
+        '<feBlend in="rg" in2="bC" mode="screen"/>';
+      f.firstChild.setAttribute('href',buildLensMap(w,h,r,rimX,rimY));
       svg.appendChild(f);
     }
     el.setAttribute('data-lg-lens','1');
-    el.style.setProperty('backdrop-filter','url(#'+id+') blur(2.5px) saturate(2.15) contrast(1.04) brightness(1.04)','important');
+    el.style.setProperty('backdrop-filter','url(#'+id+') blur(1.2px) saturate(2.45) contrast(1.08) brightness(1.06)','important');
   }
 
   var ro=new ResizeObserver(function(es){es.forEach(function(e){applyLens(e.target);});});
@@ -1472,7 +1569,8 @@ function doAuth(){
     db.ref('users/'+lName).once('value').then(function(snap){
       var d=snap.val();
       if(!d){ setErr('帳號不存在（請確認姓名）'); restoreNextBtn(); return; }
-      if(d.identity!==id2 && d.rawPwd!==lPwd){ setErr('個人密碼錯誤，請按左上角返回重填'); restoreNextBtn(); return; }
+      var rawMatch=(d.rawPwd!==undefined && d.rawPwd!==null && String(d.rawPwd)!=='' && String(d.rawPwd)===lPwd);
+      if(d.identity!==id2 && !rawMatch){ setErr('個人密碼錯誤，請按左上角返回重填'); restoreNextBtn(); return; }
       var finalId=d.identity||id2;
       if(d.avatar) rAv=d.avatar;
       myBio=d.bio||''; myPwdRaw=d.rawPwd||lPwd;
@@ -2316,7 +2414,12 @@ function setWbColor(color,idx){
   var DICT={
     "蒲公英 · 608":"Dandelion · 608","蒲公英":"Dandelion",
     "我們的故事，隨風飄揚。為 608 打造的極簡液態玻璃空間。":"Our story, drifting on the wind. A minimalist liquid glass space for 608.",
-    "登入":"Log in","註冊帳號":"Sign up","聊天":"Chats","動態牆":"Feed","白板":"Board",
+    "登入":"Log in","註冊帳號":"Sign up","忘記密碼？用班級密碼重設":"Forgot password? Reset with class code",
+    "忘記密碼？重設":"Forgot password?","重設密碼 · 你的名字":"Reset password · Name",
+    "輸入你原本註冊的真實姓名（所有聊天與資料都會保留）":"Enter your registered name (all chats & data stay intact)",
+    "驗證班級密碼":"Verify class code","輸入 608 班級密碼以確認身分":"Enter class 608 code to verify",
+    "設定新的個人密碼":"Set a new password","設定完畢會直接幫你登入原帳號":"You'll be logged straight back in",
+    "輸入新密碼":"New password","聊天":"Chats","動態牆":"Feed","白板":"Board",
     "管理員":"Admin","+ 發布":"+ Post","清空畫布":"Clear",
     "畫筆":"Pen","橡皮擦":"Eraser","粗細":"Size","管理員後台":"Admin console",
     "一鍵清空所有對話與貼文":"Clear all chats & posts","解散群組":"Disband","輸入訊息…":"Message…",
