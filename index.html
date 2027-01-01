@@ -142,17 +142,20 @@ html,body{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:var(--bg);
 }
-/* Fine 40px architectural hairline grid baked into a 400x400 SVG tile (1-2 drawImage calls vs 360 gradients — 100x faster snapshots) */
+/* Fine 40px architectural hairline grid baked into a 400x400 SVG tile + radial vignette layer (NO mask-image: eliminates double offscreen canvas allocation in dom-snapshot!) */
 .ambient-grid{
   position:absolute;inset:0;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(14,14,17,0.085)' stroke-width='1'/%3E%3C/svg%3E");
-  background-size:400px 400px;
-  background-position:center center;
-  -webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
-  mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
+  background-image:
+    radial-gradient(ellipse 78% 72% at 50% 50%, rgba(236,238,242,0) 32%, var(--bg) 96%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(14,14,17,0.085)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:100% 100%, 400px 400px;
+  background-repeat:no-repeat, repeat;
+  background-position:center center, center center;
 }
 [data-theme="dark"] .ambient-grid{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='1'/%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(ellipse 78% 72% at 50% 50%, rgba(9,9,11,0) 32%, var(--bg) 96%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='1'/%3E%3C/svg%3E");
 }
 /* Static smooth radial glows (zero filter:blur / zero idle animation repainting behind backdrop-filter) */
 .orb{
@@ -189,8 +192,8 @@ html,body{
 [data-theme="dark"] .lg{background:var(--lg-sheen),rgba(28,28,36,0.48);}
 .lg-sm{
   background:var(--lg-sheen),rgba(255,255,255,0.34);
-  backdrop-filter:blur(14px) saturate(180%);
-  -webkit-backdrop-filter:blur(14px) saturate(180%);
+  backdrop-filter:blur(8px) saturate(165%);
+  -webkit-backdrop-filter:blur(8px) saturate(165%);
   border:var(--lg-border);
   box-shadow:var(--lg-shadow-sm);
 }
@@ -536,7 +539,7 @@ button:active:not(:disabled):not([data-glass-ready]),.my-chip:active:not([data-g
 .usr-row{
   display:flex;align-items:center;gap:13px;
   padding:14px 16px;border-radius:22px;cursor:pointer;
-  transition:background .2s ease;
+  transition:background .2s ease;contain:layout style;
 }
 .usr-row:hover{background:var(--lg-bg-hover);}
 .av-wrap{position:relative;flex-shrink:0;}
@@ -573,7 +576,7 @@ button:active:not(:disabled):not([data-glass-ready]),.my-chip:active:not([data-g
 .feed-empty{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--fg-3);font-size:14px;}
 .post-card{
   display:flex;flex-direction:column;
-  border-radius:26px;padding:18px;
+  border-radius:26px;padding:18px;contain:layout style;
 }
 .post-hdr{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
 .post-av{
@@ -879,10 +882,10 @@ button:active:not(:disabled):not([data-glass-ready]),.my-chip:active:not([data-g
 <body>
 
 <div id="ambient-canvas" aria-hidden="true">
+  <div class="ambient-grid"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
-  <div class="ambient-grid"></div>
 </div>
 <audio id="bg-music" loop preload="none"><source src="Summer.mp3" type="audio/mpeg"></audio>
 
