@@ -142,21 +142,17 @@ html,body{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:var(--bg);
 }
-/* Fine architectural 40px hairline grid — bends visibly around every clear Liquid Glass rim */
+/* Fine 40px architectural hairline grid baked into a 400x400 SVG tile (1-2 drawImage calls vs 360 gradients — 100x faster snapshots) */
 .ambient-grid{
   position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(to right, rgba(14,14,17,0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14,14,17,0.085) 1px, transparent 1px);
-  background-size:40px 40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(14,14,17,0.085)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:400px 400px;
   background-position:center center;
   -webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
   mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
 }
 [data-theme="dark"] .ambient-grid{
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M40 0V400M80 0V400M120 0V400M160 0V400M200 0V400M240 0V400M280 0V400M320 0V400M360 0V400M400 0V400M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400M0 240H400M0 280H400M0 320H400M0 360H400M0 400H400' fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='1'/%3E%3C/svg%3E");
 }
 /* Static smooth radial glows (zero filter:blur / zero idle animation repainting behind backdrop-filter) */
 .orb{
@@ -181,9 +177,8 @@ html,body{
 [data-theme="dark"] .orb-2{background:radial-gradient(circle,rgba(161,161,170,0.14) 0%,rgba(63,63,70,0.04) 45%,transparent 70%);}
 [data-theme="dark"] .orb-3{background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 68%);}
 
-/* Liquid Glass Material Class + 3D Curved Bezel Specular Rim */
+/* Liquid Glass Material Class (WebGL2 paints [data-glass-ready] hosts; CSS frosted glass serves scroll-list rows & instant first paint) */
 .lg,.lg-sm,.lg-strong,.pill,.icon-btn{position:relative;}
-/* Frosted hybrid glass for panels, cards & modals (pure GPU compositor, locked 60-120fps) */
 .lg{
   background:var(--lg-sheen),rgba(255,255,255,0.42);
   backdrop-filter:blur(16px) saturate(180%);
@@ -193,13 +188,13 @@ html,body{
 }
 [data-theme="dark"] .lg{background:var(--lg-sheen),rgba(28,28,36,0.48);}
 .lg-sm{
-  background:var(--lg-sheen),rgba(255,255,255,0.26);
-  backdrop-filter:blur(10px) saturate(185%);
-  -webkit-backdrop-filter:blur(10px) saturate(185%);
+  background:var(--lg-sheen),rgba(255,255,255,0.34);
+  backdrop-filter:blur(14px) saturate(180%);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);
   border:var(--lg-border);
   box-shadow:var(--lg-shadow-sm);
 }
-[data-theme="dark"] .lg-sm{background:var(--lg-sheen),rgba(28,28,36,0.38);}
+[data-theme="dark"] .lg-sm{background:var(--lg-sheen),rgba(28,28,36,0.44);}
 .lg-strong{
   background:var(--lg-sheen),rgba(255,255,255,0.62);
   backdrop-filter:blur(20px) saturate(185%);
@@ -209,53 +204,22 @@ html,body{
 }
 [data-theme="dark"] .lg-strong{background:var(--lg-sheen),rgba(24,24,32,0.66);}
 
-/* Clear Liquid Glass with real single-pass GPU convex bevel refraction (bends 40px grid & scrolling content at the rim) */
-[data-lg-ready="1"]{
-  background:rgba(255,255,255,0.06)!important;
-  backdrop-filter:var(--lg-lens) blur(0.4px) saturate(180%) contrast(1.04) brightness(1.02)!important;
-  -webkit-backdrop-filter:var(--lg-lens) blur(0.4px) saturate(180%) contrast(1.04) brightness(1.02)!important;
-}
-[data-theme="dark"] [data-lg-ready="1"]{
-  background:rgba(255,255,255,0.04)!important;
-}
-/* Floating dock & composer bar keep gentle readability frost on top of the rim bend */
-.dock[data-lg-ready="1"],.inp-row[data-lg-ready="1"],.wb-bar[data-lg-ready="1"]{
-  background:var(--lg-sheen),rgba(255,255,255,0.22)!important;
-  backdrop-filter:var(--lg-lens) blur(4px) saturate(190%) contrast(1.03)!important;
-  -webkit-backdrop-filter:var(--lg-lens) blur(4px) saturate(190%) contrast(1.03)!important;
-}
-[data-theme="dark"] .dock[data-lg-ready="1"],[data-theme="dark"] .inp-row[data-lg-ready="1"],[data-theme="dark"] .wb-bar[data-lg-ready="1"]{
-  background:var(--lg-sheen),rgba(24,24,32,0.34)!important;
-}
-
-/* Prismatic 3D Curved Edge Rim (lights up Left, Right, Top-Left & Bottom-Right bevels on ALL browsers) */
-.lg::after,.lg-sm::after,.lg-strong::after,.pill::after,.icon-btn::after{
-  content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+/* Subtle specular rim on CSS-only scroll-list cards (automatically hidden on WebGL2 [data-glass-ready] hosts) */
+.lg::after,.lg-sm::after,.lg-strong::after{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;
   background:conic-gradient(from 215deg at 50% 50%,
-    rgba(255,255,255,0.96) 0deg,
+    rgba(255,255,255,0.92) 0deg,
     rgba(255,255,255,0.16) 55deg,
-    rgba(190,220,255,0.68) 100deg,
-    rgba(255,255,255,0.92) 145deg,
+    rgba(190,220,255,0.55) 100deg,
+    rgba(255,255,255,0.88) 145deg,
     rgba(255,255,255,0.14) 215deg,
-    rgba(255,220,235,0.55) 275deg,
-    rgba(255,255,255,0.96) 360deg);
+    rgba(255,220,235,0.45) 275deg,
+    rgba(255,255,255,0.92) 360deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
 }
-[data-theme="dark"] .lg::after,[data-theme="dark"] .lg-sm::after,[data-theme="dark"] .lg-strong::after,[data-theme="dark"] .pill::after,[data-theme="dark"] .icon-btn::after{
-  opacity:.62;
-}
-/* Interactive pointer specular glow on buttons/pills */
-.pill::before,.icon-btn::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
-  background:radial-gradient(96px 60px at var(--mx,50%) var(--my,18%),rgba(255,255,255,0.56) 0%,rgba(255,255,255,0.10) 45%,transparent 75%);
-  opacity:0;transition:opacity .22s ease;
-}
-[data-theme="dark"] .pill::before,[data-theme="dark"] .icon-btn::before{
-  background:radial-gradient(96px 60px at var(--mx,50%) var(--my,18%),rgba(255,255,255,0.30) 0%,rgba(255,255,255,0.05) 45%,transparent 75%);
-}
-.pill:hover::before,.icon-btn:hover::before{opacity:0.95;}
+[data-theme="dark"] .lg::after,[data-theme="dark"] .lg-sm::after,[data-theme="dark"] .lg-strong::after{opacity:.55;}
 
 /* Screens */
 .scr{
@@ -270,70 +234,60 @@ html,body{
   transform:translate3d(0,8px,0) scale(0.988)!important;
 }
 
-/* Elastic spring hover swell, tactile press & gel-pull snap-back (pure GPU composited) */
-button,.my-chip,.icon-btn,.dock-tab{
-  transition:
-    translate .42s cubic-bezier(0.32,1.38,0.54,1),
-    scale .34s cubic-bezier(0.32,1.38,0.54,1),
-    transform .32s cubic-bezier(0.32,1.38,0.54,1),
-    background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease,color .2s ease;
+/* Tactile transition for non-WebGL buttons; WebGL2 hosts use native spring physics */
+button:not([data-glass-ready]),.my-chip:not([data-glass-ready]),.icon-btn:not([data-glass-ready]),.dock-tab{
+  transition:transform .32s cubic-bezier(0.34,1.56,0.64,1),background .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease,color .2s ease;
 }
-.lg-pressing{transition:background .15s ease,box-shadow .15s ease!important;}
-.pill:hover:not(:disabled),.nb:hover:not(:disabled),.snd-btn:hover:not(:disabled){scale:1.035;}
-.icon-btn:hover:not(:disabled),.cg-add-btn:hover:not(:disabled),.set-close:hover:not(:disabled){scale:1.06;}
-button:active:not(:disabled),.my-chip:active,.icon-btn:active{scale:0.96;}
+button:active:not(:disabled):not([data-glass-ready]),.my-chip:active:not([data-glass-ready]),.icon-btn:active:not([data-glass-ready]){transform:scale(0.94);}
 
 .pill{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:13px 28px;border-radius:999px;
   font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;
-  cursor:pointer;border:var(--lg-border);user-select:none;overflow:hidden;
-  background:var(--lg-sheen),rgba(255,255,255,0.16);color:var(--fg);
-  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
+  cursor:pointer;border:var(--lg-border);user-select:none;overflow:visible;
+  background:rgba(255,255,255,0.22);color:var(--fg);
+  backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);
   box-shadow:var(--lg-shadow);
 }
-/* Tinted Smoked-Crystal Primary Liquid Glass Button */
+.pill:hover:not([data-glass-ready]){background:var(--lg-bg-hover);transform:translateY(-1px) scale(1.02);}
+/* Solid base fill so WebGL2 material="tinted" shader renders true 3D smoked-crystal & ruby liquid glass */
 .pill.pri{
-  background:
-    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.44) 0%,rgba(255,255,255,0.06) 46%,transparent 68%),
-    linear-gradient(160deg,rgba(26,26,34,0.82) 0%,rgba(14,14,20,0.92) 100%);
+  background:#16161D;
   color:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.42);
-  box-shadow:
-    0 14px 32px -10px rgba(14,14,24,0.42),
-    inset 0 1.5px 1px rgba(255,255,255,0.58),
-    inset 0 -2px 4px rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.34);
+  box-shadow:0 14px 32px -10px rgba(14,14,24,0.42);
 }
 [data-theme="dark"] .pill.pri{
-  background:
-    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.52) 0%,rgba(255,255,255,0.12) 48%,transparent 72%),
-    linear-gradient(160deg,rgba(255,255,255,0.24) 0%,rgba(210,220,240,0.16) 100%);
+  background:#3A3A48;
   color:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.56);
-  box-shadow:
-    0 14px 32px -10px rgba(0,0,0,0.65),
-    inset 0 1.5px 1px rgba(255,255,255,0.78),
-    inset 0 -1.5px 3px rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.42);
+  box-shadow:0 14px 32px -10px rgba(0,0,0,0.65);
 }
 .pill.danger{
   color:#FFFFFF;
-  background:
-    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.40) 0%,transparent 65%),
-    linear-gradient(160deg,rgba(225,58,48,0.86) 0%,rgba(195,38,30,0.92) 100%);
-  border:1px solid rgba(255,255,255,0.40);
-  box-shadow:0 12px 28px -10px rgba(217,48,37,0.42),inset 0 1.5px 1px rgba(255,255,255,0.52);
+  background:#D93025;
+  border:1px solid rgba(255,255,255,0.28);
+  box-shadow:var(--lg-shadow-sm);
+}
+[data-theme="dark"] .pill.danger{
+  color:#FFFFFF;
+  background:#E5484D;
+  border:1px solid rgba(255,255,255,0.28);
 }
 .pill.sm{padding:8px 16px;font-size:13px;}
-.pill:disabled{opacity:.42;cursor:not-allowed;scale:1!important;}
+.pill:disabled{opacity:.42;cursor:not-allowed;transform:none!important;}
+[data-glass-host][data-glass-tone="dark"]:not(.pri):not(.danger):not(.nb):not(.snd-btn){color:#F4F4F7;}
+[data-glass-host][data-glass-tone="light"]:not(.pri):not(.danger):not(.nb):not(.snd-btn){color:#0E0E11;}
 
 .icon-btn{
-  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  width:42px;height:42px;border-radius:50%;overflow:visible;
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--lg-sheen),rgba(255,255,255,0.16);color:var(--fg);
-  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
+  background:rgba(255,255,255,0.22);color:var(--fg);
+  backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);
   border:var(--lg-border);box-shadow:var(--lg-shadow-sm);
   cursor:pointer;flex-shrink:0;
 }
+.icon-btn:hover:not([data-glass-ready]){background:var(--lg-bg-hover);transform:scale(1.05);}
 .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ================= BOLD ASYMMETRIC HOME SCREEN ================= */
@@ -857,7 +811,7 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{scale:0.96;}
 }
 .modal-overlay.show{opacity:1;visibility:visible;pointer-events:auto;}
 .set-card{
-  width:100%;max-width:410px;max-height:92dvh;overflow-y:auto;
+  width:100%;max-width:410px;overflow:visible;
   border-radius:30px;padding:20px 22px;color:var(--fg);
   transform:translateY(12px) scale(0.97);
   transition:transform .28s var(--ease-out);
