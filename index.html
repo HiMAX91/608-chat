@@ -142,6 +142,22 @@ html,body{
   position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:var(--bg);
 }
+/* Fine architectural 40px hairline grid — bends visibly around every clear Liquid Glass rim */
+.ambient-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right, rgba(14,14,17,0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14,14,17,0.085) 1px, transparent 1px);
+  background-size:40px 40px;
+  background-position:center center;
+  -webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
+  mask-image:radial-gradient(ellipse 78% 72% at 50% 50%, #000 32%, transparent 96%);
+}
+[data-theme="dark"] .ambient-grid{
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px);
+}
 .orb{
   position:absolute;border-radius:50%;filter:blur(72px);
   opacity:.88;
@@ -245,56 +261,48 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:13px 28px;border-radius:999px;
   font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;
-  cursor:pointer;border:var(--lg-border);user-select:none;overflow:hidden;
-  background:var(--lg-sheen),var(--lg-bg);color:var(--fg);
+  cursor:pointer;border:var(--lg-border);user-select:none;overflow:visible;
+  background:var(--lg-bg);color:var(--fg);
   backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
   box-shadow:var(--lg-shadow);
 }
-.pill:hover{background:var(--lg-sheen),var(--lg-bg-hover);transform:translateY(-2px) scale(1.02);}
-/* Translucent Smoked-Crystal Primary Liquid Glass Button (NOT flat opaque black!) */
+.pill:hover:not([data-glass-ready]){background:var(--lg-bg-hover);transform:translateY(-2px) scale(1.02);}
+/* Tinted Liquid Glass Primary Button (solid base color so WebGL2 tinted glass shader paints real 3D refraction & rim light) */
 .pill.pri{
-  background:
-    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.48) 0%,rgba(255,255,255,0.06) 48%,transparent 70%),
-    linear-gradient(160deg,rgba(24,24,32,0.52) 0%,rgba(14,14,20,0.66) 100%);
+  background:#16161D;
   color:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.52);
-  box-shadow:
-    0 16px 36px -10px rgba(14,14,24,0.42),
-    inset 0 2px 1.5px rgba(255,255,255,0.65),
-    inset 0 -2px 4px rgba(0,0,0,0.35),
-    inset 3px 0 4px rgba(255,255,255,0.35),
-    inset -3px 0 4px rgba(255,255,255,0.28);
+  border:1px solid rgba(255,255,255,0.34);
+  box-shadow:0 14px 32px -10px rgba(14,14,24,0.42);
 }
 [data-theme="dark"] .pill.pri{
-  background:
-    radial-gradient(120% 85% at 50% -20%,rgba(255,255,255,0.65) 0%,rgba(255,255,255,0.16) 50%,transparent 75%),
-    linear-gradient(160deg,rgba(255,255,255,0.28) 0%,rgba(220,228,245,0.18) 100%);
+  background:#3A3A48;
   color:#FFFFFF;
-  border:1px solid rgba(255,255,255,0.68);
-  box-shadow:
-    0 16px 36px -10px rgba(0,0,0,0.65),
-    inset 0 2px 1.5px rgba(255,255,255,0.88),
-    inset 0 -2px 3px rgba(255,255,255,0.24),
-    inset 3px 0 4px rgba(255,255,255,0.42),
-    inset -3px 0 4px rgba(255,255,255,0.36);
+  border:1px solid rgba(255,255,255,0.42);
+  box-shadow:0 14px 32px -10px rgba(0,0,0,0.65);
 }
-.pill.pri:hover{transform:translateY(-2px) scale(1.02);}
+.pill.pri:hover:not([data-glass-ready]){transform:translateY(-2px) scale(1.02);}
 .pill.danger{
-  color:var(--danger);background:var(--lg-sheen),var(--danger-bg);
-  border:1px solid var(--danger-bd);box-shadow:var(--lg-shadow-sm);
+  color:#FFFFFF;background:#D93025;
+  border:1px solid rgba(255,255,255,0.28);box-shadow:var(--lg-shadow-sm);
+}
+[data-theme="dark"] .pill.danger{
+  color:#FFFFFF;background:#E5484D;
+  border:1px solid rgba(255,255,255,0.28);
 }
 .pill.sm{padding:8px 16px;font-size:13px;}
 .pill:disabled{opacity:.42;cursor:not-allowed;transform:none!important;}
+[data-glass-host][data-glass-tone="dark"]:not(.pri):not(.danger):not(.nb):not(.snd-btn){color:#F4F4F7;}
+[data-glass-host][data-glass-tone="light"]:not(.pri):not(.danger):not(.nb):not(.snd-btn){color:#0E0E11;}
 
 .icon-btn{
-  width:42px;height:42px;border-radius:50%;overflow:hidden;
+  width:42px;height:42px;border-radius:50%;overflow:visible;
   display:inline-flex;align-items:center;justify-content:center;
-  background:var(--lg-sheen),var(--lg-bg);color:var(--fg);
+  background:var(--lg-bg);color:var(--fg);
   backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
   border:var(--lg-border);box-shadow:var(--lg-shadow-sm);
   cursor:pointer;flex-shrink:0;
 }
-.icon-btn:hover{background:var(--lg-sheen),var(--lg-bg-hover);transform:scale(1.06);}
+.icon-btn:hover:not([data-glass-ready]){background:var(--lg-bg-hover);transform:scale(1.06);}
 .icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ================= BOLD ASYMMETRIC HOME SCREEN ================= */
@@ -812,13 +820,13 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
   position:fixed;inset:0;background:var(--overlay-bg);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:18px;
+  padding:18px;overflow-y:auto;
   opacity:0;visibility:hidden;pointer-events:none;
   transition:opacity .22s var(--ease-out),visibility .22s;
 }
 .modal-overlay.show{opacity:1;visibility:visible;pointer-events:auto;}
 .set-card{
-  width:100%;max-width:410px;max-height:92dvh;overflow-y:auto;
+  width:100%;max-width:410px;overflow:visible;
   border-radius:30px;padding:20px 22px;color:var(--fg);
   transform:translateY(12px) scale(0.97);
   transition:transform .28s var(--ease-out);
@@ -889,6 +897,7 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
+  <div class="ambient-grid"></div>
 </div>
 <audio id="bg-music" loop preload="none"><source src="Summer.mp3" type="audio/mpeg"></audio>
 
@@ -979,7 +988,7 @@ button:active:not(:disabled),.my-chip:active,.icon-btn:active{transform:scale(0.
 <!-- WHITEBOARD -->
 <div class="scr off" id="s-board">
   <div class="wb-wrap">
-    <div class="wb-stage lg">
+    <div class="wb-stage lg" data-glass-skip>
       <canvas id="whiteboard"></canvas>
       <div class="wb-bar lg-strong">
         <button id="wb-pen-btn" class="wb-tool active" onclick="setDrawMode('pen')">
@@ -1221,109 +1230,7 @@ function initialChar(name){
 
 try{firebase.initializeApp(FB);db=firebase.database();}catch(e){console.warn(e);}
 
-/* ================= APPLE LIQUID GLASS 3D CONVEX + RGB CHROMATIC DISPERSION ENGINE ================= */
-(function initAppleLiquidGlassRefraction(){
-  /* Interactive liquid specular light tracking on buttons/pills */
-  document.addEventListener('pointermove',function(e){
-    var el=e.target&&e.target.closest?e.target.closest('.pill,.icon-btn'):null;
-    if(!el) return;
-    var r=el.getBoundingClientRect();
-    el.style.setProperty('--mx',((e.clientX-r.left)/Math.max(1,r.width)*100).toFixed(1)+'%');
-    el.style.setProperty('--my',((e.clientY-r.top)/Math.max(1,r.height)*100).toFixed(1)+'%');
-  },{passive:true});
-
-  if(!window.CSS || !CSS.supports('backdrop-filter','url(#a) blur(1px)') || !window.ResizeObserver) return;
-  var NS='http://www.w3.org/2000/svg';
-  var svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('width','0'); svg.setAttribute('height','0');
-  svg.style.cssText='position:absolute;pointer-events:none;width:0;height:0';
-  document.body.appendChild(svg);
-
-  var LENS_SEL='.lg,.lg-sm,.pill,.icon-btn,.usr-row,.grp-hero,.cg-chip,.cg-add-btn,.post-card,.inp-row,.bbl,.admin-card,.card';
-
-  /* Full 3D convex bezel SDF map with strong left/right curved-cap refraction (sin profile) */
-  function buildLensMap(w,h,rad,rimX,rimY){
-    var q=0.5, cw=Math.max(6,Math.round(w*q)), ch=Math.max(6,Math.round(h*q));
-    var c=document.createElement('canvas'); c.width=cw; c.height=ch;
-    var ctx=c.getContext('2d'), im=ctx.createImageData(cw,ch), d=im.data;
-    var hw=cw/2, hh=ch/2, R=Math.min(rad*q,hw,hh);
-    var bx=Math.max(4,rimX*q), by=Math.max(3,rimY*q);
-    for(var j=0;j<ch;j++){
-      for(var i=0;i<cw;i++){
-        var dx=i+0.5-hw, dy=j+0.5-hh;
-        var qx=Math.abs(dx)-(hw-R), qy=Math.abs(dy)-(hh-R);
-        var ox=Math.max(qx,0), oy=Math.max(qy,0), L=Math.hypot(ox,oy);
-        var sd=L+Math.min(Math.max(qx,qy),0)-R;
-        var nx, ny, sx=dx<0?-1:1, sy=dy<0?-1:1;
-        if(L>0){ nx=ox/L*sx; ny=oy/L*sy; }
-        else if(qx>qy){ nx=sx; ny=0; }
-        else{ nx=0; ny=sy; }
-        /* Directional rim depth so left/right curved sides bend strongly just like top/bottom */
-        var bEff=Math.hypot(nx*bx, ny*by) || by;
-        var t=Math.max(0,Math.min(1,1+sd/bEff));
-        /* Convex dome curve: sin(t * PI/2)^1.35 gives thick, unmistakable curved glass edge */
-        var m=Math.pow(Math.sin(t*Math.PI*0.5),1.35);
-        /* Boost horizontal refraction slightly on rounded left/right caps */
-        var rx=nx*m*(1+0.35*Math.abs(nx));
-        var ry=ny*m;
-        var k=(j*cw+i)*4;
-        d[k]   = Math.max(0,Math.min(255,Math.round(128 - rx*127)));
-        d[k+1] = Math.max(0,Math.min(255,Math.round(128 - ry*127)));
-        d[k+2] = 128;
-        d[k+3] = 255;
-      }
-    }
-    ctx.putImageData(im,0,0);
-    return c.toDataURL();
-  }
-
-  function applyLens(el){
-    if(el.classList.contains('recalled') || el.classList.contains('wb-stage')) return;
-    var w=Math.round(el.offsetWidth), h=Math.round(el.offsetHeight);
-    if(w<20 || h<20 || w>1100 || h>900) return;
-    if(el.parentElement && el.parentElement.closest && el.parentElement.closest('[data-lg-lens="1"]')){
-      return;
-    }
-    var r=Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2));
-    var rimY=Math.min(28,h*0.46);
-    var rimX=Math.min(44,Math.max(rimY*1.45,w*0.24));
-    var baseScale=Math.min(54,Math.max(24,Math.min(w,h)*0.68));
-    var id='lgC_'+w+'x'+h+'r'+r;
-    if(!svg.querySelector('#'+id)){
-      var f=document.createElementNS(NS,'filter');
-      f.id=id;
-      f.setAttribute('color-interpolation-filters','sRGB');
-      f.setAttribute('filterUnits','userSpaceOnUse');
-      f.setAttribute('x','0'); f.setAttribute('y','0');
-      f.setAttribute('width',String(w)); f.setAttribute('height',String(h));
-      var sR=(baseScale*1.12).toFixed(1), sG=baseScale.toFixed(1), sB=(baseScale*0.88).toFixed(1);
-      f.innerHTML=
-        '<feImage result="m" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/>'+
-        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sR+'" xChannelSelector="R" yChannelSelector="G" result="rD"/>'+
-        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sG+'" xChannelSelector="R" yChannelSelector="G" result="gD"/>'+
-        '<feDisplacementMap in="SourceGraphic" in2="m" scale="'+sB+'" xChannelSelector="R" yChannelSelector="G" result="bD"/>'+
-        '<feColorMatrix in="rD" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rC"/>'+
-        '<feColorMatrix in="gD" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gC"/>'+
-        '<feColorMatrix in="bD" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bC"/>'+
-        '<feBlend in="rC" in2="gC" mode="screen" result="rg"/>'+
-        '<feBlend in="rg" in2="bC" mode="screen"/>';
-      f.firstChild.setAttribute('href',buildLensMap(w,h,r,rimX,rimY));
-      svg.appendChild(f);
-    }
-    el.setAttribute('data-lg-lens','1');
-    el.style.setProperty('backdrop-filter','url(#'+id+') blur(1.2px) saturate(2.45) contrast(1.08) brightness(1.06)','important');
-  }
-
-  var ro=new ResizeObserver(function(es){es.forEach(function(e){applyLens(e.target);});});
-  function scan(n){
-    if(n.matches && n.matches(LENS_SEL)) ro.observe(n);
-    if(n.querySelectorAll) n.querySelectorAll(LENS_SEL).forEach(function(e){ro.observe(e);});
-  }
-  scan(document.body);
-  new MutationObserver(function(ms){
-    ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1) scan(n);});});
-  }).observe(document.body,{childList:true,subtree:true});
-})();
+/* WebGL2 Liquid Glass engine is loaded via liquid-glass.js (bilalgursen/liquid-glass, MIT) */
 
 function toggleMusic(play){
   isMusicEnabled=!!play;
@@ -2499,5 +2406,6 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+<script src="liquid-glass.js" defer></script>
 </body>
 </html>
